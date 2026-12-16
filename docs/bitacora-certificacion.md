@@ -1,13 +1,13 @@
 # Hiperaula — Certificación de instalación (Cámara Gesell)
 
-- **Proyecto:** Cámara Gesell — salas de entrada y consola
+- **Proyecto:** Hiperaula — Cámara Gesell (salas de entrada y consola)
 - **Instalador:** anterior (nombre por confirmar)
-- **Revisión / corrección / certificación:** Equipo auditor
+- **Revisión / corrección / certificación:** Equipo auditor / equipo
 - **Fecha de inicio:** 2026-12-16
 - **Estado global:** EN REVISIÓN — todos los ítems arrancan NO VERIFICADOS
 - **Documento base:** informe de estado del instalador (2026-12-16), referencia interna no incluida en la versión pública
 
-> Versión pública. No incluye credenciales, direcciones IP, seriales ni detalles de la red institucional.
+> Versión pública. No incluye credenciales, direcciones IP, seriales, SSID, rutas locales ni detalles de la red institucional.
 
 ## Regla de trabajo
 
@@ -43,8 +43,8 @@
 
 | ID | Punto a verificar | Criterio / evidencia | Estado | Notas / evidencia |
 |---|---|---|---|---|
-| G-01 | Inventario y estado físico | Modelos, seriales, fotos frente/atrás del rack; sin humedad, corrosión ni daño; ventilación | NV | |
-| G-02 | Energía y tierra | Tensión y tierra verificadas; ATEM, mixer y Dome Core en la misma barra/regulador; sin cadenas | NV | |
+| G-01 | Inventario y estado físico | Modelos, seriales, fotos frente/atrás del rack; sin humedad, corrosión ni daño; ventilación | NV | NUC identificado por auditoría software 16-12: Intel NUC10i3FNK, Windows 11 Enterprise. Faltan inventario físico, seriales y fotos del resto del rack. |
+| G-02 | Energía y tierra | Tensión y tierra verificadas; ATEM, mixer y Dome Core en la misma barra/regulador; sin cadenas | NV | Del NUC (auditoría 16-12): plan Equilibrado con suspensión a los 60 min en CA y suspensión selectiva USB activa (ver NCR-PC-02). Falta verificar energía/tierra del rack completo. |
 | D-01 | Documentación del instalador | Alcance contratado, planos as-built, configuración guardada, garantías, manuales | NV | |
 | S-01 | Seguridad operativa | Línea 70 V manipulada con amp apagado; +48 V apagado antes de conectar/desconectar; orden de encendido/apagado | NV | |
 
@@ -56,8 +56,8 @@
 | M-02 | MAIN OUT del mixer → entrada LINE del Dome Core | Seguimiento de cable punta a punta; sin adaptadores dudosos | NV | |
 | M-03 | Fila REC vs PLAY y cable RCA → 3,5 mm → ATEM MIC 1 | Confirmar cuál fila RCA es REC y cuál PLAY; cable estéreo TRS; plug en MIC 1, no en HEADPHONE | NV | |
 | M-04 | Zonas CH1–CH4 → parlantes de cada sala | Encender/apagar zona por zona y mapear qué parlantes suenan | NV | |
-| M-05 | Cámaras 1–3 y NUC → HDMI 1–4 del ATEM | Aislar cada fuente y confirmar entrada en el multiview | NV | |
-| M-06 | OUT 1 → monitor; OUT 2 → Kramer TX → RX → data Epson/TV | Seguimiento de cable y prueba de imagen en el data | NV | |
+| M-05 | Cámaras 1–3 y NUC → HDMI 1–4 del ATEM | Aislar cada fuente y confirmar entrada en el multiview | NV | Auditoría NUC 16-12: el EDID "BMD HDMI" (NUC→ATEM) no aparece presente en Windows; confirmar físicamente que el HDMI del NUC llega a la entrada 4. |
+| M-06 | OUT 1 → monitor; OUT 2 → Kramer TX → RX → data Epson/TV | Seguimiento de cable y prueba de imagen en el data | NV | Auditoría NUC 16-12: el EDID "VM-4H2" (Kramer) no aparece presente en Windows; confirmar la ruta física OUT 2 → Kramer → data. |
 | M-07 | USB al NUC, disco USB, red Kramer punto a punto, etiquetas | Etiquetas coinciden con la realidad; UTP directo sin switch; red institucional: no se modifica | NV | |
 
 ### 2. Video y control
@@ -65,11 +65,11 @@
 | ID | Punto a verificar | Criterio / evidencia | Estado | Notas / evidencia |
 |---|---|---|---|---|
 | V-01 | Multiview: 4 fuentes y formato estable | Cámaras 1–3 y NUC visibles; sin negro, parpadeo ni ruido; formato consistente | OK* | Equipo auditor, 16-12: "cámaras todas OK". Falta evidencia adjunta y confirmar NUC/CAM 4. |
-| V-02 | OUT 1 al monitor | Imagen estable y limpia en el monitor; sin realimentación de pantalla | NV | Fotos 16-12: el monitor muestra el NUC (entrada 4 del ATEM, que corre ATEM Software Control) dentro del multiview → la pantalla se repite (lazo de video); además "Camera 5" vacío. Pendiente separar pantalla de control de la fuente que va al ATEM y dejar multiview limpio de 4 vistas (CAM 1–3 + NUC). |
-| V-03 | Video a la sala de entrada (Kramer → data) | Imagen estable en el data Epson/TV; EDID/resolución OK | NV | |
+| V-02 | OUT 1 al monitor | Imagen estable y limpia en el monitor; sin realimentación de pantalla | NV | Fotos 16-12: el monitor muestra el NUC (entrada 4 del ATEM, que corre ATEM Software Control) dentro del multiview → la pantalla se repite (lazo de video); además "Camera 5" vacío. Auditoría NUC 16-12: único monitor activo Samsung 1920×1080; EDID "BMD HDMI" y "VM-4H2" no presentes. Pendiente separar pantalla de control de la fuente que va al ATEM y dejar multiview limpio de 4 vistas (CAM 1–3 + NUC). |
+| V-03 | Video a la sala de entrada (Kramer → data) | Imagen estable en el data Epson/TV; EDID/resolución OK | NV | Auditoría NUC 16-12: EDID "VM-4H2" (Kramer) no presente; confirmar ruta física y prueba de imagen en el data. |
 | V-04 | Control AViPAS | PTZ, foco y presets de cada cámara; mapeo puerto → cámara | OK* | Equipo auditor, 16-12: reportado OK. Falta evidencia y mapeo puerto → cámara. |
-| V-05 | NUC reconoce el ATEM | Windows ve "Blackmagic ATEM" como cámara y micrófono | NV | |
-| V-06 | Grabación a disco USB | Grabar 2 min, reproducir en otro PC: audio/video sincronizados, sin cortes | NV | |
+| V-05 | NUC reconoce el ATEM | Windows ve "Blackmagic ATEM" como cámara y micrófono | OK | Auditoría read-only NUC 16-12: Windows reconoce el ATEM Mini Extreme como cámara ("Blackmagic Design"), micrófono activo ("Blackmagic Design") y dispositivo de medio. Evidencia: informe de auditoría de software del NUC (2026-12-16). |
+| V-06 | Grabación a disco USB | Grabar 2 min, reproducir en otro PC: audio/video sincronizados, sin cortes | NV | Auditoría NUC 16-12: no hay disco USB montado en el NUC (la grabación va al ATEM). Sigue NV. |
 
 ### 3. Audio de sala
 
@@ -99,7 +99,7 @@
 
 | ID | Punto a verificar | Criterio / evidencia | Estado | Notas / evidencia |
 |---|---|---|---|---|
-| H-01 | Headset inalámbrico del profesor | Existencia/compra; RF, batería y alcance; conexión a PLAY RCA o 1/4" sin +48 V; audible en la otra sala y en la grabación | NV | |
+| H-01 | Headset inalámbrico del profesor | Existencia/compra; RF, batería y alcance; conexión a PLAY RCA o 1/4" sin +48 V; audible en la otra sala y en la grabación | NV | Auditoría NUC 16-12: headset del profesor no instalado; solo un auricular Bluetooth personal emparejado. Sigue pendiente. |
 
 ### 6. Prueba integral y cierre
 
@@ -109,21 +109,48 @@
 | C-02 | Dossier as-built | Mapa de canales/zonas/entradas, taps y suma, modos, niveles, versiones, IPs, fotos, configuración guardada, acta de entrega | NV | |
 | C-03 | Dictamen y certificado | NCR críticas y mayores cerradas; certificado con alcance y excepciones | NV | |
 
+## Hallazgos de la auditoría de software del NUC (2026-12-16)
+
+- **Equipo:** Intel NUC10i3FNK, Windows 11 Enterprise, ATEM Software Control en ejecución. **V-05 OK**: Windows reconoce el ATEM Mini Extreme como cámara ("Blackmagic Design"), micrófono activo ("Blackmagic Design") y dispositivo de medio.
+- **Estabilidad del kernel (NCR-PC-01):** 4 bugchecks en 5 días (12, 15×2 y 16 de diciembre): 3 × `0x9F DRIVER_POWER_STATE_FAILURE` (dos con `SleepInProgress=6`, durante transición de suspensión) y 1 × `0xD1 DRIVER_IRQL_NOT_LESS_OR_EQUAL` con "Controlador posiblemente relacionado: Switchers.sys" (driver USB Blackmagic 4.0.2.0; ATEM Switchers 8.10.1.0 de enero 2023; última publicada 11.0.1 de noviembre 2026).
+- **Energía (NCR-PC-02):** plan Equilibrado; suspensión a los 60 min en CA; suspensión selectiva USB activa; Modern Standby S0, sin S3. Incompatible con una consola de grabación.
+- **Software/drivers (NCR-PC-03):** Java 7, WinRAR 5.60, Zoom 5.13, BIOS 2022, drivers Intel 2020–2022, paquetes de procedencia desconocida (investigar), HP Insights en un NUC Intel, nombre genérico del equipo.
+- **Red:** única conexión por Wi-Fi institucional (WPA2-Enterprise, perfil Público); Ethernet desconectado. Observación: evaluar cableado para consola fija; no modificar la red institucional.
+- **Video:** un solo monitor activo Samsung 1920×1080; EDID "BMD HDMI" (NUC→ATEM) y "VM-4H2" (Kramer) no presentes; confirmar rutas físicas (M-05, M-06, V-02, V-03).
+- **Grabación:** sin disco USB montado en el NUC (la grabación va al ATEM); V-06 sigue NV.
+- **Headset del profesor:** no instalado; solo un auricular Bluetooth personal emparejado; H-01 pendiente.
+- **USB desconocido fantasma (Code 45, no presente)** bajo el mismo hub del ATEM: solo vigilar.
+- **Sigue NV** todo lo que depende de operación o verificación física: T-01…T-05, A-, M-, G-02, S-01, C-01.
+- **Informe completo:** documento de auditoría del NUC (2026-12-16), referencia interna pendiente de adjuntar en versión saneada.
+
+### Plan de corrección propuesto (NUC)
+
+1. **NCR-PC-02 (inmediato):** plan de energía en CA "Nunca suspender", hibernación desactivada, suspensión selectiva USB desactivada, apagado de pantalla "Nunca" (o máximo); evitar reinicios automáticos de Windows Update en horario de sesiones. Mitiga además los 0x9F por transición de suspensión.
+2. **NCR-PC-01:** antes de tocar nada, exportar configuración del ATEM (XML/capturas de labels, multiview y audio) y verificar BitLocker/clave de recuperación. Actualizar ATEM Switchers/driver USB a la última versión estable (11.0.1, nov-2026) y el firmware si corresponde; luego BIOS/drivers Intel con respaldo. Monitorear Visor de eventos 48–72 h y durante sesión completa; retestear.
+3. **NCR-PC-03:** desinstalar/actualizar Java 7, WinRAR 5.60 y Zoom 5.13; retirar HP Insights (equipo Intel); investigar paquetes de procedencia desconocida; renombrar el equipo según norma institucional. Coordinar con TI si el NUC está administrado.
+4. **Red:** evaluar Ethernet para la consola fija si hay punto disponible; mantener Wi-Fi como respaldo.
+5. **Documentación:** incorporar el informe completo al expediente interno y publicar la versión saneada en `docs/auditoria-software-nuc-2026-12-16.md`.
+6. **Retest:** re-ejecutar auditoría read-only y confirmar ausencia de bugchecks nuevos; recién entonces cerrar NCR-PC-01/02/03.
+
 ## Registro de NCR
 
 | NCR | Ítem | Hallazgo | Severidad | Responsable | Plazo | Estado | Retest |
 |---|---|---|---|---|---|---|---|
-| | | | | | | | |
+| NCR-PC-01 | G-01 / Operación NUC | Inestabilidad del kernel: 4 bugchecks en 5 días (12, 15×2, 16 dic): 3 × `0x9F DRIVER_POWER_STATE_FAILURE` (dos con `SleepInProgress=6`, durante suspensión) y 1 × `0xD1 DRIVER_IRQL_NOT_LESS_OR_EQUAL` con "Controlador posiblemente relacionado: Switchers.sys" (driver USB Blackmagic 4.0.2.0; ATEM Switchers 8.10.1.0 ene-2023; última publicada 11.0.1 nov-2026). Riesgo de reinicio y pérdida de control/grabación. | Mayor (Crítica si ocurre en sesión activa) | Por asignar | Por definir | ABIERTO | Corregir energía + actualizar software/driver; monitorear 48–72 h y sesión completa. |
+| NCR-PC-02 | Operación NUC (energía) | Plan Equilibrado suspende a los 60 min en CA y suspensión selectiva USB activa; Modern Standby S0 sin S3. Incompatible con consola de grabación. | Mayor | Por asignar | Por definir | ABIERTO | Elevado desde "Menor" (propuesta NUC) por impacto operativo y mitigación de 0x9F. Retest: `powercfg` + sesión. |
+| NCR-PC-03 | Inventario software NUC | Software/drivers obsoletos y bloatware: Java 7, WinRAR 5.60, Zoom 5.13, BIOS 2022, drivers Intel 2020–2022, paquetes de procedencia desconocida (investigar), HP Insights en NUC Intel, nombre genérico. | Menor | Por asignar | Por definir | ABIERTO | Revisar política TI/seguridad. |
 
 ## Bitácora cronológica
 
 | Fecha / hora | Ítem(s) | Acción / hallazgo | Evidencia | Responsable |
 |---|---|---|---|---|
-| 2026-12-16 | — | Creada la bitácora a partir del informe del instalador. Todos los ítems arrancan NV. | Informe del instalador (referencia interna) | Equipo auditor |
+| 2026-12-16 | — | Creada la bitácora a partir del informe del instalador. Todos los ítems arrancan NV. | `00-informe-instalador-2026-12-16.pdf` | Equipo auditor |
 | 2026-12-16 | V-01, V-04 | Equipo auditor reporta cámaras OK; en curso prueba de micrófonos y parlantes. Consulta por estética del monitor (workspace ATEM Software Control con "Camera 5" vacío). | Reporte verbal + foto del monitor | Equipo auditor |
 | 2026-12-16 | V-02 | Observado lazo de video en monitor de consola: el NUC (entrada 4 del ATEM) corre ATEM Software Control y su propia pantalla aparece dentro del multiview, realimentándose ("se ve el NUC repetido"). Se propone separar pantalla de control de la fuente NUC y dejar el monitor con el multiview limpio del ATEM. | Fotos del monitor (16-12) | Equipo auditor |
+| 2026-12-16 | V-05, V-02, M-05, M-06, V-06, H-01 | Auditoría read-only de software del NUC (sesión OpenCode en NUC). V-05 pasa a OK (ATEM visto como cámara, micrófono y dispositivo de medio). Hallazgos: 4 bugchecks en 5 días (3×0x9F, 1×0xD1 con Switchers.sys); plan Equilibrado suspende a los 60 min; software/drivers obsoletos; solo Wi-Fi; EDID BMD HDMI/VM-4H2 no presentes; sin disco USB en el NUC; headset no instalado. Se abren NCR-PC-01/02/03. Informe completo en el NUC, pendiente de copiar. | Informe NUC 2026-12-16 (resumen en chat) | Sesión OpenCode NUC / Equipo auditor |
 
 ## Próximo paso
 
-- **A-01 (en curso):** identificar cada micrófono de techo y su canal en el KC4 PRO (golpecito/voz con PFL, un canal por vez) y anotar sala → canal.
-- **T-01 (pendiente):** registrar el estado "as-found" de la configuración de audio del ATEM (captura de ⚙ → Audio → General y del mezclador), sin modificar nada todavía.
+- **NUC (corrección):** primero NCR-PC-02 (energía "Nunca suspender" + suspensión selectiva USB off); luego respaldar config ATEM y actualizar ATEM Switchers/driver (NCR-PC-01); retest y monitoreo de eventos 48–72 h.
+- **Terreno:** A-01 (identificar micrófonos y canales 1–4) y T-01 (as-found de audio del ATEM: Mic 1/Line, CAM1–CAM4).
+- **Documentación:** incorporar el informe completo del NUC al expediente interno.
