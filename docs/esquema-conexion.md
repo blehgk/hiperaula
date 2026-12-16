@@ -6,7 +6,7 @@ Propuesta de cableado y configuración con el equipamiento existente (2026-12-16
 
 - **Hacia las otras sedes (NUC → Meet):** cámaras → ATEM (programa) + microphones → mixer → REC → ATEM Mic 1 → USB del ATEM → NUC. El NUC es la cámara y el micrófono de la videollamada.
 - **Hacia el aula:** audio del NUC → Dome Core (LINE) → parlantes; video del NUC → ATEM IN 4 → ATEM OUT 1 → Kramer → data del aula (el data está en la sala de al lado). El NUC nunca entra al programa, así no hay realimentación.
-- **Operador:** pantalla propia del NUC con ATEM Software Control y Meet; el Meet a pantalla completa en la segunda salida del NUC (la que va al ATEM).
+- **Operador:** por ahora ve el NUC a través del ATEM (OUT 2 = Input 4) en el único monitor; con la segunda salida del NUC tendrá pantalla propia para ATEM Software Control y Meet.
 
 ## Audio
 
@@ -24,17 +24,17 @@ Propuesta de cableado y configuración con el equipamiento existente (2026-12-16
 | # | Origen | Destino | Cable / conector | Nota |
 |---|---|---|---|---|
 | 7 | Cámaras 1–3 | ATEM IN 1–3 | HDMI (sin cambios) | Verificar que encuadren el aula; la cámara del aula es la de programa. |
-| 8 | NUC, segunda salida de video (USB-C → HDMI) | ATEM **IN 4** | Adaptador USB-C a HDMI + HDMI | Meet a pantalla completa en esa salida. No poner IN 4 en programa. |
-| 9 | NUC, salida HDMI principal | Monitor Samsung (operador) | HDMI | ATEM Software Control + ventana de Meet. El Samsung es el único monitor y está colgado del NUC. |
-| 10 | ATEM OUT 1 | Kramer TX → UTP → Kramer RX → data del aula | HDMI + UTP punto a punto (ya conectado) | El data está en la sala de al lado. En el ATEM: **OUT 1 = Input 4 (NUC)**, no Program. El aula ve la videollamada. |
-| 11 | ATEM OUT 2 | Libre (opcional: monitor para Multiview) | HDMI | En el ATEM: OUT 2 = Multiview de 4 vistas (CAM 1, CAM 2, CAM 3, NUC), solo si se agrega un monitor. |
+| 8 | NUC, salida HDMI | ATEM **IN 4** | HDMI (conectado) | El NUC entra al ATEM como fuente. No poner IN 4 en programa. |
+| 9 | ATEM OUT 2 | Monitor Samsung (único monitor, operador) | HDMI (conectado) | Con esta conexión el operador ve el NUC solo si OUT 2 = Input 4. El control del ATEM se hace desde su panel frontal y el AViPAS. |
+| 10 | ATEM OUT 1 | Kramer TX → UTP → Kramer RX → data del aula | HDMI + UTP punto a punto (ya conectado) | El data está en la sala de al lado. En el ATEM: **OUT 1 = Input 4 (NUC)**. El aula ve la videollamada. |
+| 11 | NUC, segunda salida (USB-C → HDMI) | Pendiente | Adaptador USB-C a HDMI | Recomendado: pantalla de operador independiente (ATEM Software Control + Meet) y pantalla de aula solo con Meet. Hoy, con un solo monitor, ambas pantallas muestran el mismo escritorio del NUC. |
 | 12 | ATEM USB | NUC | USB (sin cambios) | Cámara y micrófono de la videollamada: programa (cámaras) + Mic 1 (micrófonos). |
 
 ## Configuración del ATEM
 
 - Mic 1 = **Line** (no Mic + Plug-in power); Mic 1 ON; Mic 2 OFF; CAM1–CAM4 (y 5–8) audio OFF, sin AFV.
 - Labels: CAM 1 / CAM 2 / CAM 3 / NUC (nombre largo y corto).
-- **OUT 1 = Input 4 (NUC)** (va al data del aula); OUT 2 = Multiview de 4 vistas, solo si se agrega un monitor.
+- **OUT 1 = Input 4 (NUC)** (data del aula). **OUT 2 = Input 4 (NUC)** mientras el operador use el Samsung como pantalla del NUC; si se agrega la segunda salida del NUC, OUT 2 vuelve a Multiview de 4 vistas.
 - Programa: cámara del aula. Nunca dejar IN 4 en programa durante la videollamada.
 - File → Save Startup State.
 
@@ -47,7 +47,7 @@ Propuesta de cableado y configuración con el equipamiento existente (2026-12-16
 
 ## Requisitos y alternativas
 
-- **Adaptador USB-C a HDMI** (o segunda salida de video) para el NUC: es lo que permite tener pantalla de operador y pantalla de videollamada por separado. Sin eso, alternativa: controlar el ATEM desde un notebook y dejar el NUC con su único HDMI hacia ATEM IN 4.
+- **Adaptador USB-C a HDMI** (o segunda salida de video) para el NUC: es lo que permite tener pantalla de operador y pantalla de videollamada separadas. Sin eso, con un solo monitor el operador ve el NUC a través del ATEM (OUT 2 = Input 4) y el aula ve lo mismo en el data (OUT 1 = Input 4): durante la clase hay que dejar Meet a pantalla completa y operar el ATEM desde el panel frontal y el AViPAS.
 - **Cable 3,5 mm estéreo a doble RCA** para NUC → Dome Core LINE.
 - Si el aula necesita refuerzo local del docente, hay que agregar una ruta (por ejemplo receptor del headset → MIC1 del Dome Core, con prioridad) o mantener MAIN → LINE con los mics del aula muy bajos. No está en esta propuesta.
 - El NUC debe corregirse antes (NCR-PC-01/02: energía y software/driver).
