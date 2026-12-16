@@ -64,7 +64,7 @@
 
 | ID | Punto a verificar | Criterio / evidencia | Estado | Notas / evidencia |
 |---|---|---|---|---|
-| V-01 | Multiview: 4 fuentes y formato estable | Cámaras 1–3 y NUC visibles; sin negro, parpadeo ni ruido; formato consistente | OK* | Equipo auditor, 16-12: "cámaras todas OK". Falta evidencia adjunta y confirmar NUC/CAM 4. |
+| V-01 | Multiview: 4 fuentes y formato estable | Cámaras 1–3 y NUC visibles; sin negro, parpadeo ni ruido; formato consistente | OK* | Equipo auditor, 16-12: "cámaras todas OK". Confirmado: son solo 3 cámaras (entradas 1–3); entrada 4 = NUC, no es cámara. Falta evidencia adjunta y confirmar NUC/CAM 4. |
 | V-02 | OUT 1 al monitor | Imagen estable y limpia en el monitor; sin realimentación de pantalla | NV | Fotos 16-12: el monitor muestra el NUC (entrada 4 del ATEM, que corre ATEM Software Control) dentro del multiview → la pantalla se repite (lazo de video); además "Camera 5" vacío. Auditoría NUC 16-12: único monitor activo Samsung 1920×1080; EDID "BMD HDMI" y "VM-4H2" no presentes. Pendiente separar pantalla de control de la fuente que va al ATEM y dejar multiview limpio de 4 vistas (CAM 1–3 + NUC). |
 | V-03 | Video a la sala de entrada (Kramer → data) | Imagen estable en el data Epson/TV; EDID/resolución OK | NV | Auditoría NUC 16-12: EDID "VM-4H2" (Kramer) no presente; confirmar ruta física y prueba de imagen en el data. |
 | V-04 | Control AViPAS | PTZ, foco y presets de cada cámara; mapeo puerto → cámara | OK* | Equipo auditor, 16-12: reportado OK. Falta evidencia y mapeo puerto → cámara. |
@@ -83,6 +83,7 @@
 | A-06 | Zonas CH1–CH4 y parlantes | Todos los parlantes de ambas salas suenan; sin rattle, vibración ni cortes | NV | |
 | A-07 | Acople, inteligibilidad y ruido base | Límite de acople por sala anotado; hum/hiss/RF con y sin cable al ATEM | NV | |
 | A-08 | Prioridad de micrófono del Dome Core | Verificar si está activa y si baja/silencia LINE al hablar por MIC 1/2 | NV | |
+| A-09 | Separación de mezclas por sala (Cámara Gesell) | Definir si cada sala debe oír solo lo que corresponde de la otra (p. ej. mics 1–2 solo en una sala y 3–4 en la otra) y verificar si el equipamiento lo permite | NV | Observación de diseño 16-12: el Dome Core 240 tiene 1 entrada estéreo RCA que se suma a mono y 4 zonas (CH1–CH4) con volumen independiente sobre el mismo programa; no permite mezclas independientes por zona. Para separar por sala se necesita una 2.ª etapa de amplificación (o amp de 2 zonas con entradas independientes) desde AUX 1/AUX 2 o grupos del KC4 PRO. Confirmar alcance y mapa de zonas (A-06). |
 
 ### 4. Audio hacia ATEM / NUC y pitido
 
@@ -132,6 +133,10 @@
 5. **Documentación:** incorporar el informe completo al expediente interno y publicar la versión saneada en `docs/auditoria-software-nuc-2026-12-16.md`.
 6. **Retest:** re-ejecutar auditoría read-only y confirmar ausencia de bugchecks nuevos; recién entonces cerrar NCR-PC-01/02/03.
 
+## Observaciones de diseño
+
+- **Separación de audio por sala (Cámara Gesell) — 2026-12-16:** el Dome Core 240 tiene una sola entrada de línea estéreo RCA que se suma a mono y 4 salidas de zona (CH1–CH4) con volumen independiente sobre el mismo programa; no permite enviar mezclas distintas a zonas distintas. La idea de que los mics 1–2 suenen solo en una sala y los 3–4 solo en la otra requiere dos etapas de amplificación independientes (o un amplificador de 2 zonas con entradas independientes) alimentadas desde AUX 1/AUX 2 (o grupos) del KC4 PRO, dejando MAIN L/R para REC/ATEM. La vía de panear Main L/R a extremos con dos canales de potencia serviría, pero contamina el REC/ATEM (quedaría una sala en L y otra en R) y no se recomienda sin rediseñar la salida de grabación. Confirmar alcance con el cliente y mapear zonas/parlantes (A-06) antes de definir corrección.
+
 ## Registro de NCR
 
 | NCR | Ítem | Hallazgo | Severidad | Responsable | Plazo | Estado | Retest |
@@ -148,9 +153,12 @@
 | 2026-12-16 | V-01, V-04 | Equipo auditor reporta cámaras OK; en curso prueba de micrófonos y parlantes. Consulta por estética del monitor (workspace ATEM Software Control con "Camera 5" vacío). | Reporte verbal + foto del monitor | Equipo auditor |
 | 2026-12-16 | V-02 | Observado lazo de video en monitor de consola: el NUC (entrada 4 del ATEM) corre ATEM Software Control y su propia pantalla aparece dentro del multiview, realimentándose ("se ve el NUC repetido"). Se propone separar pantalla de control de la fuente NUC y dejar el monitor con el multiview limpio del ATEM. | Fotos del monitor (16-12) | Equipo auditor |
 | 2026-12-16 | V-05, V-02, M-05, M-06, V-06, H-01 | Auditoría read-only de software del NUC (sesión OpenCode en NUC). V-05 pasa a OK (ATEM visto como cámara, micrófono y dispositivo de medio). Hallazgos: 4 bugchecks en 5 días (3×0x9F, 1×0xD1 con Switchers.sys); plan Equilibrado suspende a los 60 min; software/drivers obsoletos; solo Wi-Fi; EDID BMD HDMI/VM-4H2 no presentes; sin disco USB en el NUC; headset no instalado. Se abren NCR-PC-01/02/03. Informe completo en el NUC, pendiente de copiar. | Informe NUC 2026-12-16 (resumen en chat) | Sesión OpenCode NUC / Equipo auditor |
+| 2026-12-16 | V-01, A-09 | Confirmado: solo 3 cámaras (entradas 1–3); entrada 4 = NUC. Consulta por separación de audio por sala (Cámara Gesell): el Dome Core 240 no permite mezclas independientes por zona (una entrada estéreo sumada a mono; CH1–CH4 solo volumen). Se registra observación de diseño; requiere 2.ª etapa de amplificación o amp de 2 zonas con entradas independientes desde AUX 1/AUX 2 del KC4 PRO. | Consulta de Equipo auditor (chat) | Equipo auditor |
 
 ## Próximo paso
 
 - **NUC (corrección):** primero NCR-PC-02 (energía "Nunca suspender" + suspensión selectiva USB off); luego respaldar config ATEM y actualizar ATEM Switchers/driver (NCR-PC-01); retest y monitoreo de eventos 48–72 h.
-- **Terreno:** A-01 (identificar micrófonos y canales 1–4) y T-01 (as-found de audio del ATEM: Mic 1/Line, CAM1–CAM4).
+- **ATEM:** ejecutar la configuración solicitada a la sesión del NUC (labels, Multiview 4 vistas, Mic 1 = Line, CAM1–CAM4 audio OFF, salidas HDMI, Save Startup State).
+- **Terreno:** A-01 (identificar micrófonos y canales 1–4), A-06 (mapear zonas CH1–CH4 → parlantes de cada sala) y T-01 (as-found de audio del ATEM).
+- **Diseño:** definir con el cliente si se requiere separación de audio por sala (A-09) y, si sí, presupuestar la 2.ª etapa de amplificación.
 - **Documentación:** incorporar el informe completo del NUC al expediente interno.

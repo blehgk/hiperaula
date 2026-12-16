@@ -6,11 +6,12 @@ Certificación de la instalación de un sistema audiovisual para Cámara Gesell 
 
 | Área | Estado |
 |---|---|
-| Video: cámaras y control PTZ (AViPAS) | OK reportado (evidencia pendiente) |
+| Video: 3 cámaras (entradas 1–3), NUC (entrada 4) y control PTZ (AViPAS) | OK reportado (evidencia pendiente) |
 | Windows / NUC reconoce el ATEM (V-05) | OK (auditoría de software 2026-12-16) |
 | Multiview / monitor de consola | Observación: lazo de video del NUC (entrada 4) y vista vacía en el multiview |
 | NUC: estabilidad, energía y software | **No certificable:** 4 bugchecks en 5 días y suspensión a los 60 min; NCR-PC-01/02/03 abiertos |
 | Audio de sala (micrófonos, mixer, Dome Core 240, parlantes) | En verificación |
+| Separación de audio por sala (Cámara Gesell) | Observación de diseño: el Dome Core 240 no permite mezclas independientes por zona; requiere una 2.ª etapa de amplificación |
 | Audio hacia ATEM / NUC (grabación y videollamada) | Pendiente: pitido al conectar la salida REC al ATEM |
 | Video hacia sala de entrada (Kramer → data) | Por confirmar |
 | Headset del profesor | Pendiente de compra / instalación |
