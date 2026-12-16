@@ -10,9 +10,9 @@ Inventario preliminar armado con el informe del instalador, la auditoría de sof
 | Control de cámaras | AViPAS (modelo por confirmar) | Escritorio consola | Teclado/joystick PTZ; controla las 3 cámaras vía placa CONTROL CAM | Modelo, mapeo puerto → cámara |
 | Switcher / mezclador de video | Blackmagic ATEM Mini Extreme | Rack | Entradas 1–3 = cámaras, 4 = NUC; OUT 1 = monitor; OUT 2 = Kramer → data; USB al NUC (cámara/micrófono); USB para grabación; Mic 1 = audio del mixer | Versión de firmware; fuente de cada salida HDMI; configuración de audio guardada |
 | PC de consola (NUC) | Intel NUC10i3FNK · Windows 11 Enterprise | Escritorio consola | Corre ATEM Software Control y videollamadas; cámara y micrófono = Blackmagic ATEM; salida de audio a definir (ver T-07) | Nombre de equipo genérico; versión de ATEM Software Control/Switchers 8.10.1.0; ver NCR-PC-01/02/03 |
-| Monitor de consola | Samsung 1920×1080 | Consola | Monitor activo único según auditoría del NUC; el informe indica OUT 1 → monitor vía placa ENTRADA | Modelo; confirmar ruteo físico y lazo de video del NUC (V-02) |
-| Extensores Kramer | Kramer TX / RX HDBT por UTP; EDID "VM-4H2" no presente | Rack / sala entrada | OUT 2 del ATEM → Kramer TX → UTP punto a punto → Kramer RX sala entrada → data | Modelos exactos; confirmar ruta y EDID (V-03, M-06) |
-| Data / TV sala entrada | Epson (modelo por confirmar) / TV | Sala entrada | Muestra la salida del ATEM OUT 2 | Modelo; prueba de imagen (V-03) |
+| Monitor de consola | Samsung 1920×1080 | Consola | Único display del sistema; queda como pantalla del NUC (vía faceplate SALIDA, cable "salida monitor NUC") | Modelo; verificar que muestre solo el NUC (V-02) |
+| Extensores Kramer | Kramer TX / RX HDBT por UTP | Rack / sala de al lado | Sin uso desde 2026-12-16 (el data fue desconectado) | Verificar si quedan cables conectados y retirarlos o etiquetarlos |
+| Data / TV sala de al lado | Epson (modelo por confirmar) / TV | Sala de al lado | Desconectado el 2026-12-16; ya no forma parte del sistema | — |
 | Placas de conexión | Placas ENTRADA, SALIDA, CONTROL CAM, USB ATEM | Rack / salas | Pasivas de conexión (HDMI, control, USB) | Verificar etiquetado y continuidad |
 | Disco USB de grabación | Por confirmar | ATEM (USB) | Grabación de programa en el ATEM | Modelo, capacidad y estado; no aparece montado en el NUC (V-06) |
 
