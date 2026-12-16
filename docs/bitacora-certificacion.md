@@ -1,11 +1,11 @@
-# Hiperaula — Certificación de instalación (sala de transmisión para la facultad)
+# Hiperaula — Certificación de instalación (sala de clases con videollamada a otras sedes)
 
-- **Proyecto:** Hiperaula — sala para transmitir a la facultad (salas de entrada y consola)
-- **Uso:** transmitir en streaming las actividades que se realizan dentro de la sala hacia la facultad. **Ya no es Cámara Gesell** (cambio de uso informado por Equipo auditor, 16-12).
+- **Proyecto:** Hiperaula — sala de clases con videollamada a otras sedes (salas de entrada y consola)
+- **Uso:** **sala de clases normal** y transmisión de la clase **por videollamada a otras sedes** (informado por facultad, 16-12). **Ya no es Cámara Gesell.**
 - **Instalador:** anterior (nombre por confirmar)
 - **Revisión / corrección / certificación:** Equipo auditor / equipo
 - **Fecha de inicio:** 2026-12-16
-- **Alcance:** dejar cámaras y audio funcionando, incluyendo streaming (micrófonos como audio de programa y cámaras como fuentes de video) y videollamadas con el audio del remoto por los parlantes de la sala (vigente hasta confirmar). No incluye separación de mezclas por sala (A-09): no se ejecuta. Confirmado por Equipo auditor, 16-12.
+- **Alcance:** dejar cámaras y audio funcionando para uso de **sala de clases normal** y **videollamada de la clase a otras sedes**: los remotos ven y oyen la clase (cámaras y micrófonos al ATEM) y el aula oye a los remotos por los parlantes de la sala. Streaming abierto (ST-01…ST-04) queda N/A salvo que facultad lo pida. No incluye separación de mezclas por sala (A-09): no se ejecuta. Confirmado por Equipo auditor / facultad, 16-12.
 - **Estado global:** EN REVISIÓN — todos los ítems arrancan NO VERIFICADOS
 - **Documento base:** informe de estado del instalador (2026-12-16), referencia interna no incluida en la versión pública
 
@@ -18,6 +18,18 @@
 - La configuración "as-found" se registra antes de cambiar nada.
 - "No probado" = no certificado.
 - No se emite certificado final con NCR crítica o mayor abierta.
+
+## Cambio de uso (2026-12-16)
+
+Facultad informó que el recinto será una **sala de clases normal** y además quieren **transmitir la clase por videollamada a otras sedes**. La instalación fue relevada como Cámara Gesell (dos salas + consola); gran parte del equipamiento es reutilizable, pero el diseño/ruteo actual no responde a este uso. Puntos a revisar/corregir:
+
+- **Audio del remoto a parlantes (NCR-VC-01 / T-07):** hoy Windows salida = audífonos y no hay ruta NUC→mixer; el aula no oiría a las sedes remotas. Corrección: NUC 3,5 mm → PLAY del KC4 PRO y ATEM desde AUX 1 (mix-minus).
+- **Audio de la sala al ATEM (T-01…T-04):** pitido pendiente; Mic 1 debe estar en Line; CAM1–CAM4 audio OFF.
+- **Pantalla del aula vs control (V-02 / NCR-VC-02):** el aula debe ver la videollamada (remotos) y el control del ATEM no debe mostrarse en el data; hoy el NUC tiene un solo monitor activo y la salida NUC se realimenta en la entrada 4.
+- **Cámaras (V-01/ST-02):** verificar que las 3 cámaras encuadren el aula; el informe ubica cámara 1 en sala entrada y cámaras 2 y 3 en sala consola, a revisar con el nuevo uso.
+- **Micrófonos (A-01/A-03):** verificar que los 4 micrófonos de techo cubran el aula y que el headset (no instalado) sea necesario o no.
+- **NUC (NCR-PC-01/02):** bugchecks y suspensión a los 60 min incompatibles con una clase transmitida.
+- **Streaming abierto (ST-01…ST-04):** N/A mientras el requisito sea videollamada a otras sedes.
 
 ## Sistema según informe del instalador (hipótesis inicial, no verificada)
 
@@ -66,8 +78,8 @@
 
 | ID | Punto a verificar | Criterio / evidencia | Estado | Notas / evidencia |
 |---|---|---|---|---|
-| V-01 | Multiview: 4 fuentes y formato estable | Cámaras 1–3 y NUC visibles; sin negro, parpadeo ni ruido; formato consistente | OK* | Equipo auditor, 16-12: "cámaras todas OK". Confirmado: son solo 3 cámaras (entradas 1–3); entrada 4 = NUC, no es cámara. Falta evidencia adjunta y confirmar NUC/CAM 4. |
-| V-02 | OUT 1 al monitor | Imagen estable y limpia en el monitor; sin realimentación de pantalla | NV | Fotos 16-12: el monitor muestra el NUC (entrada 4 del ATEM, que corre ATEM Software Control) dentro del multiview → la pantalla se repite (lazo de video); además "Camera 5" vacío. Auditoría NUC 16-12: único monitor activo Samsung 1920×1080; EDID "BMD HDMI" y "VM-4H2" no presentes. Pendiente separar pantalla de control de la fuente que va al ATEM y dejar multiview limpio de 4 vistas (CAM 1–3 + NUC). |
+| V-01 | Multiview: 4 fuentes y formato estable | Cámaras 1–3 y NUC visibles; sin negro, parpadeo ni ruido; formato consistente | OK* | Equipo auditor, 16-12: "cámaras todas OK". Confirmado: son solo 3 cámaras (entradas 1–3); entrada 4 = NUC, no es cámara. Con el nuevo uso (sala de clases + videollamada), verificar que las 3 cámaras encuadren el aula: el informe ubica cám 1 en sala entrada y cám 2/3 en sala consola. Falta evidencia adjunta. |
+| V-02 | OUT 1 al monitor / pantalla del aula | Imagen estable y limpia; en el aula se ve la videollamada (remotos) y el control del ATEM queda en pantalla separada | NV | Fotos 16-12: el monitor muestra el NUC (entrada 4 del ATEM, que corre ATEM Software Control) dentro del multiview → la pantalla se repite (lazo de video); además "Camera 5" vacío. Auditoría NUC 16-12: único monitor activo Samsung 1920×1080; EDID "BMD HDMI" y "VM-4H2" no presentes. Con el uso de sala de clases + videollamada, el aula debe ver la videollamada y el control no debe salir en el data → NCR-VC-02. |
 | V-03 | Video a la sala de entrada (Kramer → data) | Imagen estable en el data Epson/TV; EDID/resolución OK | NV | Auditoría NUC 16-12: EDID "VM-4H2" (Kramer) no presente; confirmar ruta física y prueba de imagen en el data. |
 | V-04 | Control AViPAS | PTZ, foco y presets de cada cámara; mapeo puerto → cámara | OK* | Equipo auditor, 16-12: reportado OK. Falta evidencia y mapeo puerto → cámara. |
 | V-05 | NUC reconoce el ATEM | Windows ve "Blackmagic ATEM" como cámara y micrófono | OK | Auditoría read-only NUC 16-12: Windows reconoce el ATEM Mini Extreme como cámara ("Blackmagic Design"), micrófono activo ("Blackmagic Design") y dispositivo de medio. Evidencia: informe de auditoría de software del NUC (2026-12-16). |
@@ -95,7 +107,7 @@
 | T-02 | Configuración correcta del ATEM | Mic 1 = **Line** (no Mic + Plug-in power), Mic 1 ON, CAM1–CAM4 audio OFF (sin ON ni AFV); persiste tras cerrar/reabrir | NV | |
 | T-03 | Prueba del pitido sin aislador | Con Mic 1 en Line y el cable conectado: ¿desaparece el pitido? Si persiste, diagnóstico de loop (HDMI/USB/red/barra) y solución | NV | |
 | T-04 | Nivel de entrada al ATEM | Voz normal → medidor Mic 1 en amarillo sin rojo; canales L/R presentes | NV | |
-| T-05 | Grabación NUC / videollamada | Grabadora de sonido 30 s; grabación 2–5 min con ambas salas; videollamada real (Meet/Zoom/Teams) con un segundo equipo: el remoto debe ver y oír la sala (cámara + micrófono = Blackmagic ATEM); el audio del remoto debe oírse por los parlantes de la sala; sin eco, pitido ni cortes. | NV | Requisito confirmado 16-12: el audio del remoto debe salir por los parlantes de la sala. El informe del instalador deja Windows salida = audífonos y no hay ruta NUC→mixer, por lo que la instalación actual no cumple. Ver T-07 y NCR-VC-01. |
+| T-05 | Grabación NUC / videollamada de la clase a otras sedes | Grabadora de sonido 30 s; grabación 2–5 min; videollamada real (Meet/Zoom/Teams) de la clase a otras sedes con un segundo equipo: las sedes remotas deben ver y oír la clase (cámaras + micrófonos vía ATEM) y el aula debe oír a las sedes remotas por los parlantes de la sala; sin eco, pitido ni cortes. | NV | Requisito confirmado 16-12 (facultad): sala de clases normal + transmitir la clase por videollamada a otras sedes. El audio del remoto debe salir por los parlantes (T-07). La instalación actual no cumple: Windows salida = audífonos, sin ruta NUC→mixer, audio al ATEM pendiente; ver T-07 y NCR-VC-01. Verificar también que el aula vea a los remotos (NCR-VC-02). |
 | T-06 | Dependencia del master / AUX 1 | Verificar si el nivel del REC cambia al mover el master de sala; evaluar AUX 1 como mejora documentada | NV | |
 | T-07 | Retorno de audio remoto a parlantes (mix-minus) | NUC 3,5 mm → PLAY RCA del KC4 PRO (cable 3,5 mm estéreo a doble RCA); Windows salida = 3,5 mm/Realtek; ATEM Mic 1 alimentado desde AUX 1 (o grupo) con solo micrófonos, sin PLAY; audio del remoto audible en parlantes de sala; el remoto no se oye a sí mismo; verificar eco acústico en Meet/Zoom. | NV | Observación 16-12: sin esta ruta el audio del remoto solo sale por audífonos. Probar si AUX 1 excluye PLAY; si no, usar grupo u otra salida. Revisar eco por mics de techo captando los parlantes de la sala. |
 
@@ -117,10 +129,10 @@
 
 | ID | Punto a verificar | Criterio / evidencia | Estado | Notas / evidencia |
 |---|---|---|---|---|
-| ST-01 | Arquitectura de streaming y conectividad | Definir si streamea el ATEM directo por Ethernet o el NUC por software (OBS/app); confirmar salida a Internet, velocidad/estabilidad y restricciones de la red institucional; plataforma y stream key (no publicar). | NV | Uso confirmado 16-12: sala para transmitir en streaming las actividades hacia la facultad. NUC hoy solo tiene Wi-Fi institucional; estado del puerto Ethernet del ATEM sin verificar. Recomendado: ATEM directo por Ethernet si hay punto de red; si no, NUC con software tras corregir NCR-PC-01/02. Definir plataforma (YouTube/Meet/Teams/otra). |
-| ST-02 | Cámaras como fuentes de streaming | Probar cada una de las 3 cámaras (y NUC/screen share si aplica) en programa y verificar que el stream muestra la fuente seleccionada; sin negro, parpadeo ni desincronización; formato/resolución estables. | NV | |
-| ST-03 | Micrófonos como audio del stream | Todos los micrófonos de sala (canales 1–4) y el headset del profesor (cuando exista) deben entrar al programa del ATEM vía Mic 1 (Line) con CAM1–CAM4 audio OFF; medidores en amarillo sin rojo; sin pitido, zumbido ni clipping; verificar que el audio del stream/recording contenga todas las voces. | NV | Si se usa AUX 1 como mix-minus (T-07), confirmar que los 4 micrófonos estén asignados a AUX 1 y que el retorno PLAY no entre al stream cuando no corresponda. |
-| ST-04 | Prueba de stream real | Transmitir a la plataforma acordada en modo privado/no listado; verificar desde un segundo dispositivo: video y audio sincronizados, todas las cámaras y voces, sin cortes; medir bitrate/cache/drops y archivar evidencia (sin publicar la URL ni la key). | NV | Depende de ST-01/02/03 y de la corrección de audio al ATEM (T-01…T-04). |
+| ST-01 | Arquitectura de streaming abierto y conectividad | Definir si streamea el ATEM directo por Ethernet o el NUC por software (OBS/app); confirmar salida a Internet, velocidad/estabilidad y restricciones de la red institucional; plataforma y stream key (no publicar). | N/A | Reemplazado: facultad informó 16-12 que el requisito es **videollamada de la clase a otras sedes** (T-05/T-07), no streaming abierto. Se mantiene como referencia por si se pide. NUC hoy solo Wi-Fi; Ethernet del ATEM sin verificar. |
+| ST-02 | Cámaras como fuentes de video | Probar cada una de las 3 cámaras (y NUC/screen share si aplica) en programa y verificar que la salida muestra la fuente seleccionada; sin negro, parpadeo ni desincronización; formato/resolución estables. | N/A | Cubierto por V-01, T-05 y la verificación de encuadre de cámaras para el aula (sala de clases + videollamada). |
+| ST-03 | Micrófonos como audio del programa | Todos los micrófonos de sala (canales 1–4) y el headset (cuando exista) deben entrar al programa del ATEM vía Mic 1 (Line) con CAM1–CAM4 audio OFF; medidores en amarillo sin rojo; sin pitido, zumbido ni clipping. | N/A | Cubierto por A-01…A-03, T-02…T-05; si se usa AUX 1 como mix-minus (T-07), confirmar que los 4 micrófonos estén asignados a AUX 1 y que el retorno PLAY no entre. |
+| ST-04 | Prueba de emisión real | Transmitir a la plataforma acordada en modo privado/no listado; verificar desde un segundo dispositivo video y audio sincronizados, todas las cámaras y voces, sin cortes. | N/A | Cubierto por T-05 con videollamada real a otras sedes. |
 
 ## Hallazgos de la auditoría de software del NUC (2026-12-16)
 
@@ -157,6 +169,7 @@
 | NCR-PC-02 | Operación NUC (energía) | Plan Equilibrado suspende a los 60 min en CA y suspensión selectiva USB activa; Modern Standby S0 sin S3. Incompatible con consola de grabación. | Mayor | Por asignar | Por definir | ABIERTO | Elevado desde "Menor" (propuesta NUC) por impacto operativo y mitigación de 0x9F. Retest: `powercfg` + sesión. |
 | NCR-PC-03 | Inventario software NUC | Software/drivers obsoletos y bloatware: Java 7, WinRAR 5.60, Zoom 5.13, BIOS 2022, drivers Intel 2020–2022, paquetes de procedencia desconocida (investigar), HP Insights en NUC Intel, nombre genérico. | Menor | Por asignar | Por definir | ABIERTO | Revisar política TI/seguridad. |
 | NCR-VC-01 | T-05 / T-07 | Videollamada sin audio del remoto por parlantes: el informe del instalador deja Windows salida = audífonos y no existe ruta NUC→mixer; falta retorno a sala y mix-minus para evitar eco. | Mayor | Por asignar | Por definir | ABIERTO | Implementar T-07 y probar T-05 con segundo equipo; sin eco. |
+| NCR-VC-02 | V-02 / Videollamada en aula | Pantalla del aula y control del ATEM sin separar: el NUC tiene un solo monitor activo, la salida NUC (entrada 4) se realimenta mostrando ATEM Software Control; con el uso de sala de clases + videollamada, el aula debe ver la videollamada (remotos) y el operador controlar el ATEM en pantalla separada. | Mayor | Por asignar | Por definir | ABIERTO | Definir/implementar pantalla separada o control por otro equipo; ruteo NUC → ATEM IN 4 → data; verificar en T-05. |
 
 ## Bitácora cronológica
 
@@ -171,12 +184,13 @@
 | 2026-12-16 | T-05, T-07, NCR-VC-01 | Equipo auditor confirma que el audio del remoto en videollamadas debe salir por los parlantes de la sala. La instalación actual no lo permite (Windows salida = audífonos; sin ruta NUC→mixer). Se agrega T-07 y se abre NCR-VC-01 (Mayor). Corrección factible con el equipamiento actual: NUC 3,5 mm → PLAY del KC4 PRO y ATEM Mic 1 desde AUX 1 (mix-minus). | Confirmación de Equipo auditor (chat) | Equipo auditor |
 | 2026-12-16 | Alcance, ST-01…ST-04 | Equipo auditor informa requisito nuevo: hacer streaming, con los micrófonos como micrófonos del programa y las cámaras como fuentes de video. Se agrega sección 7 (ST-01…ST-04) y se actualiza alcance y C-01. Pendiente definir plataforma y si streamea el ATEM por Ethernet o el NUC por software. | Confirmación de Equipo auditor (chat) | Equipo auditor |
 | 2026-12-16 | Uso, alcance | Equipo auditor informa cambio de uso: el recinto ya no será Cámara Gesell; será una sala para transmitir en streaming lo que se hace adentro hacia la facultad. Se actualiza el encabezado y el alcance; A-09 queda definitivamente N/A. Se mantiene el requisito de streaming (ST-01…ST-04) y, hasta confirmar, el de videollamada (T-05/T-07, NCR-VC-01). | Confirmación de Equipo auditor (chat) | Equipo auditor |
+| 2026-12-16 | Uso, alcance, V-01, V-02, NCR-VC-02 | Facultad informa (relatado por Equipo auditor): el recinto será una **sala de clases normal** y quieren **transmitir la clase por videollamada a otras sedes**. Se actualiza uso/alcance; ST-01…ST-04 pasan a N/A salvo confirmación; se refuerza T-05/T-07 y se abre NCR-VC-02 (pantalla del aula vs control). Verificar encuadre de las 3 cámaras hacia el aula. | Informe verbal de facultad (relatado por Equipo auditor, chat) | Equipo auditor |
 
 ## Próximo paso
 
 - **NUC (corrección):** primero NCR-PC-02 (energía "Nunca suspender" + suspensión selectiva USB off); luego respaldar config ATEM y actualizar ATEM Switchers/driver (NCR-PC-01); retest y monitoreo de eventos 48–72 h.
 - **ATEM:** ejecutar la configuración solicitada a la sesión del NUC (labels, Multiview 4 vistas, Mic 1 = Line, CAM1–CAM4 audio OFF, salidas HDMI, Save Startup State).
-- **Streaming (ST-01…ST-04):** definir plataforma y arquitectura (ATEM directo por Ethernet vs NUC por software); verificar conectividad y luego probar cámaras + micrófonos en un stream privado hacia la facultad. Confirmar si la videollamada sigue en el alcance.
+- **Nuevo uso (sala de clases + videollamada a otras sedes):** confirmar plataforma (Meet/Zoom/Teams), verificar que las 3 cámaras encuadren el aula y definir pantalla separada para videollamada en el aula vs control del ATEM (NCR-VC-02).
 - **Terreno:** A-01 (identificar micrófonos y canales 1–4), A-06 (mapear zonas CH1–CH4 → parlantes de cada sala) y T-01 (as-found de audio del ATEM).
 - **Videollamada (T-07):** probar la ruta NUC 3,5 mm → PLAY del KC4 PRO y ATEM Mic 1 desde AUX 1 (mix-minus); verificar que el remoto no se realimente, medir eco y luego ejecutar T-05 con un segundo equipo.
 - **Documentación:** incorporar el informe completo del NUC al expediente interno.

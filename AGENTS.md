@@ -1,6 +1,6 @@
 # Hiperaula — agent notes
 
-Project: installation certification of an audiovisual system for a room that streams its activities to the faculty (Hiperaula; entrance room and console room). The room is no longer a Cámara Gesell. Scope: cameras and audio working, including streaming and (pending confirmation) video calls with remote audio through the room speakers.
+Project: installation certification of an audiovisual system for a normal classroom that also transmits classes by video call to other campuses (Hiperaula; entrance room and console room). The room is no longer a Cámara Gesell. Scope: cameras and audio working; remote sites see and hear the class (cameras and mics via ATEM) and the classroom hears remote sites through the room speakers. Open streaming (ST-01..ST-04) is N/A unless requested; the requirement is video calls (T-05/T-07).
 
 ## Layout
 
