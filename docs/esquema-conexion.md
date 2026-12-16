@@ -1,6 +1,10 @@
 # Esquema de conexión — sala de clases con videollamada a otras sedes
 
-Estado al 2026-12-16. El data (proyector) fue desconectado y ya no forma parte del sistema. El único display es el monitor Samsung, que queda como pantalla del NUC. Los transmisores Kramer y las salidas HDMI del ATEM quedan sin uso.
+Estado al 2026-12-16. El data (proyector) fue desconectado y ya no forma parte del sistema. El único display es el monitor Samsung, que queda como pantalla del NUC.
+
+## Topología física (2026-12-16)
+
+Una sola sala. En un extremo están el NUC y el monitor, con dos faceplates (uno para el NUC y otro para el monitor). En el otro extremo está el rack (ATEM, KC4 PRO, Dome Core). Entre ambos hay conversores HDMI ↔ red (UTP): el HDMI del NUC llega al ATEM IN 4 y la salida del ATEM vuelve al monitor. El audio del NUC va por cable analógico (3,5 mm estéreo a doble RCA) hasta el LINE IN del Dome Core, en el rack, dentro de la misma sala.
 
 ## Idea del diseño
 
