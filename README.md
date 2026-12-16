@@ -25,6 +25,7 @@ Certificación de la instalación de un sistema audiovisual para una **sala de c
 - [Bitácora de certificación](docs/bitacora-certificacion.md)
 - [Auditoría de software del NUC — 2026-12-16](docs/auditoria-software-nuc-2026-12-16.md)
 - [Inventario preliminar de equipos](docs/inventario-equipos.md)
+- [Esquema de conexión propuesto](docs/esquema-conexion.md)
 
 ## Cómo leer la bitácora
 
