@@ -4,7 +4,7 @@
 - **Instalador:** anterior (nombre por confirmar)
 - **Revisión / corrección / certificación:** Equipo auditor / equipo
 - **Fecha de inicio:** 2026-12-16
-- **Alcance:** dejar cámaras y audio funcionando, incluyendo videollamadas. No incluye separación de mezclas por sala (A-09): no se ejecuta. Confirmado por Equipo auditor, 16-12.
+- **Alcance:** dejar cámaras y audio funcionando, incluyendo videollamadas con el audio del remoto por los parlantes de la sala. No incluye separación de mezclas por sala (A-09): no se ejecuta. Confirmado por Equipo auditor, 16-12.
 - **Estado global:** EN REVISIÓN — todos los ítems arrancan NO VERIFICADOS
 - **Documento base:** informe de estado del instalador (2026-12-16), referencia interna no incluida en la versión pública
 
@@ -94,8 +94,9 @@
 | T-02 | Configuración correcta del ATEM | Mic 1 = **Line** (no Mic + Plug-in power), Mic 1 ON, CAM1–CAM4 audio OFF (sin ON ni AFV); persiste tras cerrar/reabrir | NV | |
 | T-03 | Prueba del pitido sin aislador | Con Mic 1 en Line y el cable conectado: ¿desaparece el pitido? Si persiste, diagnóstico de loop (HDMI/USB/red/barra) y solución | NV | |
 | T-04 | Nivel de entrada al ATEM | Voz normal → medidor Mic 1 en amarillo sin rojo; canales L/R presentes | NV | |
-| T-05 | Grabación NUC / videollamada | Grabadora de sonido 30 s; grabación 2–5 min con ambas salas; videollamada real (Meet/Zoom/Teams) con un segundo equipo: el remoto debe ver y oír la sala (cámara + micrófono = Blackmagic ATEM); el operador debe oír al remoto; sin eco, pitido ni cortes. | NV | Requisito confirmado 16-12: el sistema debe servir para videollamadas. Definir si el audio del remoto debe salir por parlantes de sala o basta audífonos del operador (informe del instalador indica salida = audífonos). |
+| T-05 | Grabación NUC / videollamada | Grabadora de sonido 30 s; grabación 2–5 min con ambas salas; videollamada real (Meet/Zoom/Teams) con un segundo equipo: el remoto debe ver y oír la sala (cámara + micrófono = Blackmagic ATEM); el audio del remoto debe oírse por los parlantes de la sala; sin eco, pitido ni cortes. | NV | Requisito confirmado 16-12: el audio del remoto debe salir por los parlantes de la sala. El informe del instalador deja Windows salida = audífonos y no hay ruta NUC→mixer, por lo que la instalación actual no cumple. Ver T-07 y NCR-VC-01. |
 | T-06 | Dependencia del master / AUX 1 | Verificar si el nivel del REC cambia al mover el master de sala; evaluar AUX 1 como mejora documentada | NV | |
+| T-07 | Retorno de audio remoto a parlantes (mix-minus) | NUC 3,5 mm → PLAY RCA del KC4 PRO (cable 3,5 mm estéreo a doble RCA); Windows salida = 3,5 mm/Realtek; ATEM Mic 1 alimentado desde AUX 1 (o grupo) con solo micrófonos, sin PLAY; audio del remoto audible en parlantes de sala; el remoto no se oye a sí mismo; verificar eco acústico en Meet/Zoom. | NV | Observación 16-12: sin esta ruta el audio del remoto solo sale por audífonos. Probar si AUX 1 excluye PLAY; si no, usar grupo u otra salida. Revisar eco por mics de techo captando los parlantes de la sala. |
 
 ### 5. Headset del profesor
 
@@ -145,6 +146,7 @@
 | NCR-PC-01 | G-01 / Operación NUC | Inestabilidad del kernel: 4 bugchecks en 5 días (12, 15×2, 16 dic): 3 × `0x9F DRIVER_POWER_STATE_FAILURE` (dos con `SleepInProgress=6`, durante suspensión) y 1 × `0xD1 DRIVER_IRQL_NOT_LESS_OR_EQUAL` con "Controlador posiblemente relacionado: Switchers.sys" (driver USB Blackmagic 4.0.2.0; ATEM Switchers 8.10.1.0 ene-2023; última publicada 11.0.1 nov-2026). Riesgo de reinicio y pérdida de control/grabación. | Mayor (Crítica si ocurre en sesión activa) | Por asignar | Por definir | ABIERTO | Corregir energía + actualizar software/driver; monitorear 48–72 h y sesión completa. |
 | NCR-PC-02 | Operación NUC (energía) | Plan Equilibrado suspende a los 60 min en CA y suspensión selectiva USB activa; Modern Standby S0 sin S3. Incompatible con consola de grabación. | Mayor | Por asignar | Por definir | ABIERTO | Elevado desde "Menor" (propuesta NUC) por impacto operativo y mitigación de 0x9F. Retest: `powercfg` + sesión. |
 | NCR-PC-03 | Inventario software NUC | Software/drivers obsoletos y bloatware: Java 7, WinRAR 5.60, Zoom 5.13, BIOS 2022, drivers Intel 2020–2022, paquetes de procedencia desconocida (investigar), HP Insights en NUC Intel, nombre genérico. | Menor | Por asignar | Por definir | ABIERTO | Revisar política TI/seguridad. |
+| NCR-VC-01 | T-05 / T-07 | Videollamada sin audio del remoto por parlantes: el informe del instalador deja Windows salida = audífonos y no existe ruta NUC→mixer; falta retorno a sala y mix-minus para evitar eco. | Mayor | Por asignar | Por definir | ABIERTO | Implementar T-07 y probar T-05 con segundo equipo; sin eco. |
 
 ## Bitácora cronológica
 
@@ -156,11 +158,12 @@
 | 2026-12-16 | V-05, V-02, M-05, M-06, V-06, H-01 | Auditoría read-only de software del NUC (sesión OpenCode en NUC). V-05 pasa a OK (ATEM visto como cámara, micrófono y dispositivo de medio). Hallazgos: 4 bugchecks en 5 días (3×0x9F, 1×0xD1 con Switchers.sys); plan Equilibrado suspende a los 60 min; software/drivers obsoletos; solo Wi-Fi; EDID BMD HDMI/VM-4H2 no presentes; sin disco USB en el NUC; headset no instalado. Se abren NCR-PC-01/02/03. Informe completo en el NUC, pendiente de copiar. | Informe NUC 2026-12-16 (resumen en chat) | Sesión OpenCode NUC / Equipo auditor |
 | 2026-12-16 | V-01, A-09 | Confirmado: solo 3 cámaras (entradas 1–3); entrada 4 = NUC. Consulta por separación de audio por sala (Cámara Gesell): el Dome Core 240 no permite mezclas independientes por zona (una entrada estéreo sumada a mono; CH1–CH4 solo volumen). Se registra observación de diseño; requiere 2.ª etapa de amplificación o amp de 2 zonas con entradas independientes desde AUX 1/AUX 2 del KC4 PRO. | Consulta de Equipo auditor (chat) | Equipo auditor |
 | 2026-12-16 | Alcance, A-09, T-05 | Equipo auditor confirma el alcance: dejar cámaras y audio funcionando, incluyendo videollamadas. A-09 (separación de mezclas por sala) pasa a N/A: no se ejecuta ni se compra equipamiento. Se detalla criterio de videollamada en T-05. | Confirmación de Equipo auditor (chat) | Equipo auditor |
+| 2026-12-16 | T-05, T-07, NCR-VC-01 | Equipo auditor confirma que el audio del remoto en videollamadas debe salir por los parlantes de la sala. La instalación actual no lo permite (Windows salida = audífonos; sin ruta NUC→mixer). Se agrega T-07 y se abre NCR-VC-01 (Mayor). Corrección factible con el equipamiento actual: NUC 3,5 mm → PLAY del KC4 PRO y ATEM Mic 1 desde AUX 1 (mix-minus). | Confirmación de Equipo auditor (chat) | Equipo auditor |
 
 ## Próximo paso
 
 - **NUC (corrección):** primero NCR-PC-02 (energía "Nunca suspender" + suspensión selectiva USB off); luego respaldar config ATEM y actualizar ATEM Switchers/driver (NCR-PC-01); retest y monitoreo de eventos 48–72 h.
 - **ATEM:** ejecutar la configuración solicitada a la sesión del NUC (labels, Multiview 4 vistas, Mic 1 = Line, CAM1–CAM4 audio OFF, salidas HDMI, Save Startup State).
 - **Terreno:** A-01 (identificar micrófonos y canales 1–4), A-06 (mapear zonas CH1–CH4 → parlantes de cada sala) y T-01 (as-found de audio del ATEM).
-- **Videollamada:** cuando T-01/T-02 estén resueltos, ejecutar T-05 con un segundo equipo; definir si el audio remoto sale por parlantes de sala o audífonos.
+- **Videollamada (T-07):** probar la ruta NUC 3,5 mm → PLAY del KC4 PRO y ATEM Mic 1 desde AUX 1 (mix-minus); verificar que el remoto no se realimente, medir eco y luego ejecutar T-05 con un segundo equipo.
 - **Documentación:** incorporar el informe completo del NUC al expediente interno.
