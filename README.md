@@ -1,6 +1,6 @@
 # Hiperaula
 
-Certificación de la instalación de un sistema audiovisual para Cámara Gesell (salas de entrada y consola): revisión, corrección y certificación.
+Certificación de la instalación de un sistema audiovisual para Cámara Gesell (salas de entrada y consola): revisión, corrección y certificación. Alcance: dejar cámaras y audio funcionando, incluyendo videollamadas.
 
 ## Estado actual
 
@@ -11,7 +11,7 @@ Certificación de la instalación de un sistema audiovisual para Cámara Gesell 
 | Multiview / monitor de consola | Observación: lazo de video del NUC (entrada 4) y vista vacía en el multiview |
 | NUC: estabilidad, energía y software | **No certificable:** 4 bugchecks en 5 días y suspensión a los 60 min; NCR-PC-01/02/03 abiertos |
 | Audio de sala (micrófonos, mixer, Dome Core 240, parlantes) | En verificación |
-| Separación de audio por sala (Cámara Gesell) | Observación de diseño: el Dome Core 240 no permite mezclas independientes por zona; requiere una 2.ª etapa de amplificación |
+| Separación de audio por sala (Cámara Gesell) | Fuera de alcance / observación: el Dome Core 240 no permite mezclas independientes por zona; no se ejecuta |
 | Audio hacia ATEM / NUC (grabación y videollamada) | Pendiente: pitido al conectar la salida REC al ATEM |
 | Video hacia sala de entrada (Kramer → data) | Por confirmar |
 | Headset del profesor | Pendiente de compra / instalación |
