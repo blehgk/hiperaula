@@ -4,7 +4,14 @@ Estado al 2026-12-16. El data (proyector) fue desconectado y ya no forma parte d
 
 ## Topología física (2026-12-16)
 
-Una sola sala. En un extremo están el NUC y el monitor, con dos faceplates (uno para el NUC y otro para el monitor). En el otro extremo está el rack (ATEM, KC4 PRO, Dome Core). Entre ambos hay conversores HDMI ↔ red (UTP): el HDMI del NUC llega al ATEM IN 4 y la salida del ATEM vuelve al monitor. El audio del NUC va por cable analógico (3,5 mm estéreo a doble RCA) hasta el LINE IN del Dome Core, en el rack, dentro de la misma sala.
+Una sola sala: el rack (ATEM, KC4 PRO, Dome Core) está en una punta y el NUC con el monitor en la otra. Los une UTP con conversores Kramer HDMI ↔ red (TP-580T transmisor / TP-580R receptor; 4 unidades en total, 2 TX + 2 RX):
+
+- **Path NUC → ATEM:** NUC HDMI → faceplate → TX → UTP → RX (rack) → HDMI → ATEM IN 4.
+- **Path ATEM → monitor:** ATEM salida de video → TX (rack, etiquetado “Salida Monitor NUC”) → UTP → RX → faceplate → monitor Samsung.
+
+Los dos faceplates comparten caja y los conversores son del mismo modelo, así que faceplate 1 y 2 son intercambiables: lo único que importa es que cada path quede consistente de punta a punta. Los LED IN / OUT / LINK / ON de cada conversor sirven para verificar: IN = hay HDMI de entrada, LINK = el enlace UTP está bien.
+
+El audio del NUC va por cable analógico (3,5 mm estéreo a doble RCA) hasta el LINE IN del Dome Core, en el rack, por la misma sala.
 
 ## Idea del diseño
 
@@ -28,11 +35,11 @@ Una sola sala. En un extremo están el NUC y el monitor, con dos faceplates (uno
 | # | Origen | Destino | Cable / conector | Nota |
 |---|---|---|---|---|
 | 7 | Cámaras 1–3 | ATEM IN 1–3 | HDMI | Verificar que encuadren el aula; la cámara del aula es la de programa. |
-| 8 | NUC salida HDMI | ATEM **IN 4** | HDMI | El NUC entra al ATEM como fuente. No poner IN 4 en programa. |
-| 9 | Salida de video del ATEM (OUT 2 u OUT 1) | Monitor Samsung (vía faceplate SALIDA, cable “salida monitor NUC”) | HDMI | En el ATEM: esa salida = **Input 4 (NUC)**. El monitor muestra solo el NUC (Meet + ATEM Software Control). |
+| 8 | NUC salida HDMI | ATEM **IN 4** | HDMI vía faceplate → TX → UTP → RX (rack) | El NUC entra al ATEM como fuente. No poner IN 4 en programa. |
+| 9 | Salida de video del ATEM (OUT 2 u OUT 1) | Monitor Samsung | HDMI vía TX (rack) → UTP → RX → faceplate | En el ATEM: esa salida = **Input 4 (NUC)**. El monitor muestra solo el NUC (Meet + ATEM Software Control). |
 | 10 | ATEM USB | NUC | USB | Cámara y micrófono de la videollamada (programa = cámaras). |
 | 11 | La otra salida HDMI del ATEM | Sin uso | — | No hay data ni monitor adicional. |
-| 12 | Kramer TX / RX | Sin uso | — | El data ya no existe; verificar si quedan cables conectados y retirarlos o etiquetarlos. |
+| 12 | Conversores Kramer TP-580T / TP-580R (4 unidades) | En uso en los dos paths de video | — | El del rack está etiquetado “Salida Monitor NUC”. Verificar LINK en cada unidad. |
 
 ## Configuración del ATEM
 

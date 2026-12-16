@@ -71,7 +71,7 @@ Facultad informó que el recinto será una **sala de clases normal** y además q
 | M-03 | Fila REC vs PLAY y cable RCA → 3,5 mm → ATEM MIC 1 | Confirmar cuál fila RCA es REC y cuál PLAY; cable estéreo TRS; plug en MIC 1, no en HEADPHONE | NV | |
 | M-04 | Zonas CH1–CH4 → parlantes de cada sala | Encender/apagar zona por zona y mapear qué parlantes suenan | NV | |
 | M-05 | Cámaras 1–3 y NUC → HDMI 1–4 del ATEM | Aislar cada fuente y confirmar entrada en el multiview | NV | Auditoría NUC 16-12: el EDID "BMD HDMI" (NUC→ATEM) no aparece presente en Windows; confirmar físicamente que el HDMI del NUC llega a la entrada 4. |
-| M-06 | Salidas HDMI del ATEM (OUT 1 / OUT 2) y Kramer | Sin uso: el data fue desconectado y ya no existe; el único display es el monitor del NUC | N/A | 16-12: el data se desconectó. Verificar si quedan cables del Kramer conectados y retirarlos o etiquetarlos. |
+| M-06 | Salidas HDMI del ATEM y conversores Kramer | Salida del ATEM → TX (rack) → UTP → RX → faceplate → monitor; la otra salida sin uso. Data desconectado. | NV | 16-12: conversores Kramer TP-580T/TP-580R en uso (4 unidades); el del rack está etiquetado “Salida Monitor NUC”. Verificar LINK en cada unidad. |
 | M-07 | USB al NUC, disco USB, red Kramer punto a punto, etiquetas | Etiquetas coinciden con la realidad; UTP directo sin switch; red institucional: no se modifica | NV | |
 
 ### 2. Video y control
@@ -192,6 +192,7 @@ Facultad informó que el recinto será una **sala de clases normal** y además q
 | 2026-12-16 | Conexión (as-built 2) | Estado en terreno: monitor Samsung en faceplate SALIDA (cable "salida monitor NUC"); NUC conectado al ATEM solo por USB; 4 mics → KC canales 1–4; cable RCA→3,5 mm del KC usado para NUC → LINE IN del Dome; KC REC sin cable al ATEM (mics pendientes); MAIN OUT del KC desconectado. El monitor muestra una sola cámara: falta confirmar si está en una salida del ATEM o en el NUC. | Reporte de Equipo auditor (chat) | Equipo auditor |
 | 2026-12-16 | Conexión (as-built 3) | NUC → ATEM IN 4 y salida de video del ATEM configurada en Input 4, con el monitor en esa salida: el monitor muestra solo el NUC. El programa debe quedar en cámara. Los mics siguen sin cable al ATEM (falta un segundo cable RCA→3,5 mm). | Reporte de Equipo auditor (chat) | Equipo auditor |
 | 2026-12-16 | Topología | Equipo auditor aclara: es una sola sala; en un extremo NUC y monitor con 2 faceplates, en el otro el rack, unidos por conversores HDMI↔red (UTP). El audio del NUC al LINE IN del Dome va por cable analógico dentro de la misma sala. Se descartó la conexión Dome ← salida de audífonos del ATEM (es la mezcla de programa; habilitar IN 4 generaría eco). | Reporte de Equipo auditor (chat) | Equipo auditor |
+| 2026-12-16 | Topología (detalle) | Equipo auditor aclara la limitación: rack en una punta, NUC y monitor en la otra, unidos por faceplates y conversores HDMI↔UTP Kramer TP-580T/TP-580R (4 unidades: 2 TX + 2 RX). Path NUC → faceplate → TX → UTP → RX (rack) → ATEM IN 4; path ATEM OUT → TX (rack, etiquetado “Salida Monitor NUC”) → UTP → RX → faceplate → monitor. Los faceplates 1 y 2 comparten caja y son intercambiables. Los conversores están en uso: se corrige el inventario (no estaban “sin uso”). | Foto del conversor + reporte de Equipo auditor | Equipo auditor |
 
 ## Próximo paso
 
