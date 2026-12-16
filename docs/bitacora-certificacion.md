@@ -4,7 +4,7 @@
 - **Instalador:** anterior (nombre por confirmar)
 - **Revisión / corrección / certificación:** Equipo auditor / equipo
 - **Fecha de inicio:** 2026-12-16
-- **Alcance:** dejar cámaras y audio funcionando, incluyendo videollamadas con el audio del remoto por los parlantes de la sala. No incluye separación de mezclas por sala (A-09): no se ejecuta. Confirmado por Equipo auditor, 16-12.
+- **Alcance:** dejar cámaras y audio funcionando, incluyendo videollamadas con el audio del remoto por los parlantes de la sala, y streaming (micrófonos como audio de programa y cámaras como fuentes de video). No incluye separación de mezclas por sala (A-09): no se ejecuta. Confirmado por Equipo auditor, 16-12.
 - **Estado global:** EN REVISIÓN — todos los ítems arrancan NO VERIFICADOS
 - **Documento base:** informe de estado del instalador (2026-12-16), referencia interna no incluida en la versión pública
 
@@ -108,9 +108,18 @@
 
 | ID | Punto a verificar | Criterio / evidencia | Estado | Notas / evidencia |
 |---|---|---|---|---|
-| C-01 | Burn-in integral | Sesión de 30–60 min con todo activo: mics, ambas salas, grabación, videollamada, video al data, luces/proyector; sin fallas ni sobrecalentamiento | NV | |
+| C-01 | Burn-in integral | Sesión de 30–60 min con todo activo: mics, ambas salas, grabación, videollamada, streaming, video al data, luces/proyector; sin fallas ni sobrecalentamiento | NV | |
 | C-02 | Dossier as-built | Mapa de canales/zonas/entradas, taps y suma, modos, niveles, versiones, IPs, fotos, configuración guardada, acta de entrega | NV | |
 | C-03 | Dictamen y certificado | NCR críticas y mayores cerradas; certificado con alcance y excepciones | NV | |
+
+### 7. Streaming
+
+| ID | Punto a verificar | Criterio / evidencia | Estado | Notas / evidencia |
+|---|---|---|---|---|
+| ST-01 | Arquitectura de streaming y conectividad | Definir si streamea el ATEM directo por Ethernet o el NUC por software (OBS/app); confirmar salida a Internet, velocidad/estabilidad y restricciones de la red institucional; plataforma y stream key (no publicar). | NV | Requisito nuevo 16-12: quieren hacer streaming. NUC hoy solo tiene Wi-Fi institucional; estado del puerto Ethernet del ATEM sin verificar. Recomendado: ATEM directo por Ethernet si hay punto de red; si no, NUC con software tras corregir NCR-PC-01/02. |
+| ST-02 | Cámaras como fuentes de streaming | Probar cada una de las 3 cámaras (y NUC/screen share si aplica) en programa y verificar que el stream muestra la fuente seleccionada; sin negro, parpadeo ni desincronización; formato/resolución estables. | NV | |
+| ST-03 | Micrófonos como audio del stream | Todos los micrófonos de sala (canales 1–4) y el headset del profesor (cuando exista) deben entrar al programa del ATEM vía Mic 1 (Line) con CAM1–CAM4 audio OFF; medidores en amarillo sin rojo; sin pitido, zumbido ni clipping; verificar que el audio del stream/recording contenga todas las voces. | NV | Si se usa AUX 1 como mix-minus (T-07), confirmar que los 4 micrófonos estén asignados a AUX 1 y que el retorno PLAY no entre al stream cuando no corresponda. |
+| ST-04 | Prueba de stream real | Transmitir a la plataforma acordada en modo privado/no listado; verificar desde un segundo dispositivo: video y audio sincronizados, todas las cámaras y voces, sin cortes; medir bitrate/cache/drops y archivar evidencia (sin publicar la URL ni la key). | NV | Depende de ST-01/02/03 y de la corrección de audio al ATEM (T-01…T-04). |
 
 ## Hallazgos de la auditoría de software del NUC (2026-12-16)
 
@@ -159,11 +168,13 @@
 | 2026-12-16 | V-01, A-09 | Confirmado: solo 3 cámaras (entradas 1–3); entrada 4 = NUC. Consulta por separación de audio por sala (Cámara Gesell): el Dome Core 240 no permite mezclas independientes por zona (una entrada estéreo sumada a mono; CH1–CH4 solo volumen). Se registra observación de diseño; requiere 2.ª etapa de amplificación o amp de 2 zonas con entradas independientes desde AUX 1/AUX 2 del KC4 PRO. | Consulta de Equipo auditor (chat) | Equipo auditor |
 | 2026-12-16 | Alcance, A-09, T-05 | Equipo auditor confirma el alcance: dejar cámaras y audio funcionando, incluyendo videollamadas. A-09 (separación de mezclas por sala) pasa a N/A: no se ejecuta ni se compra equipamiento. Se detalla criterio de videollamada en T-05. | Confirmación de Equipo auditor (chat) | Equipo auditor |
 | 2026-12-16 | T-05, T-07, NCR-VC-01 | Equipo auditor confirma que el audio del remoto en videollamadas debe salir por los parlantes de la sala. La instalación actual no lo permite (Windows salida = audífonos; sin ruta NUC→mixer). Se agrega T-07 y se abre NCR-VC-01 (Mayor). Corrección factible con el equipamiento actual: NUC 3,5 mm → PLAY del KC4 PRO y ATEM Mic 1 desde AUX 1 (mix-minus). | Confirmación de Equipo auditor (chat) | Equipo auditor |
+| 2026-12-16 | Alcance, ST-01…ST-04 | Equipo auditor informa requisito nuevo: hacer streaming, con los micrófonos como micrófonos del programa y las cámaras como fuentes de video. Se agrega sección 7 (ST-01…ST-04) y se actualiza alcance y C-01. Pendiente definir plataforma y si streamea el ATEM por Ethernet o el NUC por software. | Confirmación de Equipo auditor (chat) | Equipo auditor |
 
 ## Próximo paso
 
 - **NUC (corrección):** primero NCR-PC-02 (energía "Nunca suspender" + suspensión selectiva USB off); luego respaldar config ATEM y actualizar ATEM Switchers/driver (NCR-PC-01); retest y monitoreo de eventos 48–72 h.
 - **ATEM:** ejecutar la configuración solicitada a la sesión del NUC (labels, Multiview 4 vistas, Mic 1 = Line, CAM1–CAM4 audio OFF, salidas HDMI, Save Startup State).
+- **Streaming (ST-01…ST-04):** definir plataforma y arquitectura (ATEM directo por Ethernet vs NUC por software); verificar conectividad y luego probar cámaras + micrófonos en un stream privado.
 - **Terreno:** A-01 (identificar micrófonos y canales 1–4), A-06 (mapear zonas CH1–CH4 → parlantes de cada sala) y T-01 (as-found de audio del ATEM).
 - **Videollamada (T-07):** probar la ruta NUC 3,5 mm → PLAY del KC4 PRO y ATEM Mic 1 desde AUX 1 (mix-minus); verificar que el remoto no se realimente, medir eco y luego ejecutar T-05 con un segundo equipo.
 - **Documentación:** incorporar el informe completo del NUC al expediente interno.

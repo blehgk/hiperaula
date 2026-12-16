@@ -1,6 +1,6 @@
 # Hiperaula
 
-Certificación de la instalación de un sistema audiovisual para Cámara Gesell (salas de entrada y consola): revisión, corrección y certificación. Alcance: dejar cámaras y audio funcionando, incluyendo videollamadas con el audio del remoto por los parlantes de la sala.
+Certificación de la instalación de un sistema audiovisual para Cámara Gesell (salas de entrada y consola): revisión, corrección y certificación. Alcance: dejar cámaras y audio funcionando, incluyendo videollamadas con el audio del remoto por los parlantes de la sala, y streaming (micrófonos como audio de programa y cámaras como fuentes de video).
 
 ## Estado actual
 
@@ -14,6 +14,8 @@ Certificación de la instalación de un sistema audiovisual para Cámara Gesell 
 | Separación de audio por sala (Cámara Gesell) | Fuera de alcance / observación: el Dome Core 240 no permite mezclas independientes por zona; no se ejecuta |
 | Audio hacia ATEM / NUC (grabación y videollamada) | Pendiente: pitido al conectar la salida REC al ATEM |
 | Videollamada — audio del remoto por parlantes de sala | **No cumple aún:** sin ruta NUC→mixer; requiere NUC 3,5 mm → PLAY del KC4 PRO y ATEM desde AUX 1 (mix-minus); NCR-VC-01 abierto |
+| Streaming — conectividad y arquitectura (ST-01) | Por definir: ATEM directo por Ethernet o NUC por software; NUC hoy solo Wi-Fi; estado del Ethernet del ATEM sin verificar |
+| Streaming — cámaras y micrófonos en el stream (ST-02…ST-04) | No verificado: depende del audio al ATEM (T-01/T-02) y de la prueba de stream privado |
 | Video hacia sala de entrada (Kramer → data) | Por confirmar |
 | Headset del profesor | Pendiente de compra / instalación |
 | Documentación as-built | Pendiente |
