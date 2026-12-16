@@ -44,7 +44,7 @@
 
 | ID | Punto a verificar | Criterio / evidencia | Estado | Notas / evidencia |
 |---|---|---|---|---|
-| G-01 | Inventario y estado físico | Modelos, seriales, fotos frente/atrás del rack; sin humedad, corrosión ni daño; ventilación | NV | NUC identificado por auditoría software 16-12: Intel NUC10i3FNK, Windows 11 Enterprise. Faltan inventario físico, seriales y fotos del resto del rack. |
+| G-01 | Inventario y estado físico | Modelos, seriales, fotos frente/atrás del rack; sin humedad, corrosión ni daño; ventilación | NV | Inventario preliminar en `docs/inventario-equipos.md`. NUC identificado por auditoría software 16-12: Intel NUC10i3FNK, Windows 11 Enterprise. Faltan modelos/seriales del resto (cámaras, micrófonos, parlantes, monitor, Kramer, data, disco) y fotos del rack. |
 | G-02 | Energía y tierra | Tensión y tierra verificadas; ATEM, mixer y Dome Core en la misma barra/regulador; sin cadenas | NV | Del NUC (auditoría 16-12): plan Equilibrado con suspensión a los 60 min en CA y suspensión selectiva USB activa (ver NCR-PC-02). Falta verificar energía/tierra del rack completo. |
 | D-01 | Documentación del instalador | Alcance contratado, planos as-built, configuración guardada, garantías, manuales | NV | |
 | S-01 | Seguridad operativa | Línea 70 V manipulada con amp apagado; +48 V apagado antes de conectar/desconectar; orden de encendido/apagado | NV | |
