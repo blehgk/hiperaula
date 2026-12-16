@@ -1,6 +1,6 @@
 # Hiperaula
 
-Certificación de la instalación de un sistema audiovisual para Cámara Gesell (salas de entrada y consola): revisión, corrección y certificación. Alcance: dejar cámaras y audio funcionando, incluyendo videollamadas con el audio del remoto por los parlantes de la sala, y streaming (micrófonos como audio de programa y cámaras como fuentes de video).
+Certificación de la instalación de un sistema audiovisual para una sala de transmisión hacia la facultad (Hiperaula, salas de entrada y consola): revisión, corrección y certificación. Uso: transmitir en streaming las actividades que se realizan dentro de la sala hacia la facultad (ya no es Cámara Gesell). Alcance: dejar cámaras y audio funcionando, incluyendo streaming (micrófonos como audio de programa y cámaras como fuentes de video) y videollamadas con el audio del remoto por los parlantes de la sala (vigente hasta confirmar).
 
 ## Estado actual
 
@@ -11,7 +11,7 @@ Certificación de la instalación de un sistema audiovisual para Cámara Gesell 
 | Multiview / monitor de consola | Observación: lazo de video del NUC (entrada 4) y vista vacía en el multiview |
 | NUC: estabilidad, energía y software | **No certificable:** 4 bugchecks en 5 días y suspensión a los 60 min; NCR-PC-01/02/03 abiertos |
 | Audio de sala (micrófonos, mixer, Dome Core 240, parlantes) | En verificación |
-| Separación de audio por sala (Cámara Gesell) | Fuera de alcance / observación: el Dome Core 240 no permite mezclas independientes por zona; no se ejecuta |
+| Separación de audio por sala (uso anterior Cámara Gesell) | Fuera de alcance: el recinto ya no es Cámara Gesell; no se ejecuta. Observación: el Dome Core 240 no permite mezclas independientes por zona |
 | Audio hacia ATEM / NUC (grabación y videollamada) | Pendiente: pitido al conectar la salida REC al ATEM |
 | Videollamada — audio del remoto por parlantes de sala | **No cumple aún:** sin ruta NUC→mixer; requiere NUC 3,5 mm → PLAY del KC4 PRO y ATEM desde AUX 1 (mix-minus); NCR-VC-01 abierto |
 | Streaming — conectividad y arquitectura (ST-01) | Por definir: ATEM directo por Ethernet o NUC por software; NUC hoy solo Wi-Fi; estado del Ethernet del ATEM sin verificar |

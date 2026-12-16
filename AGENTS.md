@@ -1,6 +1,6 @@
 # Hiperaula — agent notes
 
-Project: installation certification of an audiovisual system for a Cámara Gesell (entrance room and console room).
+Project: installation certification of an audiovisual system for a room that streams its activities to the faculty (Hiperaula; entrance room and console room). The room is no longer a Cámara Gesell. Scope: cameras and audio working, including streaming and (pending confirmation) video calls with remote audio through the room speakers.
 
 ## Layout
 
