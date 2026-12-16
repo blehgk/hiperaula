@@ -5,7 +5,7 @@ Propuesta de cableado y configuración con el equipamiento existente (2026-12-16
 ## Idea del diseño
 
 - **Hacia las otras sedes (NUC → Meet):** cámaras → ATEM (programa) + microphones → mixer → REC → ATEM Mic 1 → USB del ATEM → NUC. El NUC es la cámara y el micrófono de la videollamada.
-- **Hacia el aula:** audio del NUC → Dome Core (LINE) → parlantes; video del NUC → ATEM IN 4 → ATEM OUT 2 → Kramer → data del aula. El NUC nunca entra al programa, así no hay realimentación.
+- **Hacia el aula:** audio del NUC → Dome Core (LINE) → parlantes; video del NUC → ATEM IN 4 → ATEM OUT 1 → Kramer → data del aula (el data está en la sala de al lado). El NUC nunca entra al programa, así no hay realimentación.
 - **Operador:** pantalla propia del NUC con ATEM Software Control y Meet; el Meet a pantalla completa en la segunda salida del NUC (la que va al ATEM).
 
 ## Audio
@@ -25,16 +25,16 @@ Propuesta de cableado y configuración con el equipamiento existente (2026-12-16
 |---|---|---|---|---|
 | 7 | Cámaras 1–3 | ATEM IN 1–3 | HDMI (sin cambios) | Verificar que encuadren el aula; la cámara del aula es la de programa. |
 | 8 | NUC, segunda salida de video (USB-C → HDMI) | ATEM **IN 4** | Adaptador USB-C a HDMI + HDMI | Meet a pantalla completa en esa salida. No poner IN 4 en programa. |
-| 9 | NUC, salida HDMI principal | Monitor Samsung (operador) | HDMI | ATEM Software Control + ventana de Meet. Si el Samsung estaba en ATEM OUT 1, moverlo al NUC. |
-| 10 | ATEM OUT 1 | (sin monitor por ahora) | HDMI | En el ATEM: OUT 1 = Multiview (4 vistas: CAM 1, CAM 2, CAM 3, NUC). Monitor adicional solo si se quiere ver el multiview. |
-| 11 | ATEM OUT 2 | Kramer TX → UTP → Kramer RX → data del aula | HDMI + UTP punto a punto (sin cambios) | En el ATEM: **OUT 2 = Input 4 (NUC)**, no Program. El aula ve la videollamada. |
+| 9 | NUC, salida HDMI principal | Monitor Samsung (operador) | HDMI | ATEM Software Control + ventana de Meet. El Samsung es el único monitor y está colgado del NUC. |
+| 10 | ATEM OUT 1 | Kramer TX → UTP → Kramer RX → data del aula | HDMI + UTP punto a punto (ya conectado) | El data está en la sala de al lado. En el ATEM: **OUT 1 = Input 4 (NUC)**, no Program. El aula ve la videollamada. |
+| 11 | ATEM OUT 2 | Libre (opcional: monitor para Multiview) | HDMI | En el ATEM: OUT 2 = Multiview de 4 vistas (CAM 1, CAM 2, CAM 3, NUC), solo si se agrega un monitor. |
 | 12 | ATEM USB | NUC | USB (sin cambios) | Cámara y micrófono de la videollamada: programa (cámaras) + Mic 1 (micrófonos). |
 
 ## Configuración del ATEM
 
 - Mic 1 = **Line** (no Mic + Plug-in power); Mic 1 ON; Mic 2 OFF; CAM1–CAM4 (y 5–8) audio OFF, sin AFV.
 - Labels: CAM 1 / CAM 2 / CAM 3 / NUC (nombre largo y corto).
-- OUT 1 = Multiview de 4 vistas; OUT 2 = Input 4 (NUC).
+- **OUT 1 = Input 4 (NUC)** (va al data del aula); OUT 2 = Multiview de 4 vistas, solo si se agrega un monitor.
 - Programa: cámara del aula. Nunca dejar IN 4 en programa durante la videollamada.
 - File → Save Startup State.
 
