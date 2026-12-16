@@ -6,7 +6,7 @@ Estado al 2026-12-16. El data (proyector) fue desconectado y ya no forma parte d
 
 - **Hacia las otras sedes (NUC → Meet):** cámaras → ATEM (programa) → USB del ATEM → NUC como cámara; micrófono → KC4 PRO → REC → ATEM Mic 1 → USB del ATEM → NUC como micrófono.
 - **Hacia el aula:** audio del NUC → Dome Core (LINE) → parlantes. La videollamada se ve en el monitor del NUC.
-- El monitor muestra **solo el NUC** (Meet). Las cámaras no se muestran en el monitor: las ven las otras sedes en la videollamada.
+- El monitor muestra **solo el NUC** (Meet), a través de una salida del ATEM configurada en **Input 4**. Las cámaras no se muestran en el monitor: las ven las otras sedes en la videollamada.
 
 ## Audio
 
@@ -24,18 +24,19 @@ Estado al 2026-12-16. El data (proyector) fue desconectado y ya no forma parte d
 | # | Origen | Destino | Cable / conector | Nota |
 |---|---|---|---|---|
 | 7 | Cámaras 1–3 | ATEM IN 1–3 | HDMI | Verificar que encuadren el aula; la cámara del aula es la de programa. |
-| 8 | NUC salida HDMI | Monitor Samsung (vía faceplate SALIDA, cable “salida monitor NUC”) | HDMI | Único display. Meet + ATEM Software Control. El monitor muestra solo el NUC. |
-| 9 | ATEM USB | NUC | USB | Cámara y micrófono de la videollamada. |
-| 10 | ATEM OUT 1 / OUT 2 | Sin uso | — | No hay data ni monitor adicional. |
-| 11 | Kramer TX / RX | Sin uso | — | El data ya no existe; verificar si quedan cables conectados y retirarlos o etiquetarlos. |
+| 8 | NUC salida HDMI | ATEM **IN 4** | HDMI | El NUC entra al ATEM como fuente. No poner IN 4 en programa. |
+| 9 | Salida de video del ATEM (OUT 2 u OUT 1) | Monitor Samsung (vía faceplate SALIDA, cable “salida monitor NUC”) | HDMI | En el ATEM: esa salida = **Input 4 (NUC)**. El monitor muestra solo el NUC (Meet + ATEM Software Control). |
+| 10 | ATEM USB | NUC | USB | Cámara y micrófono de la videollamada (programa = cámaras). |
+| 11 | La otra salida HDMI del ATEM | Sin uso | — | No hay data ni monitor adicional. |
+| 12 | Kramer TX / RX | Sin uso | — | El data ya no existe; verificar si quedan cables conectados y retirarlos o etiquetarlos. |
 
 ## Configuración del ATEM
 
 - Mic 1 = **Line** (no Mic + Plug-in power); Mic 1 ON; Mic 2 OFF; CAM1–CAM4 audio OFF, sin AFV.
-- Labels: CAM 1 / CAM 2 / CAM 3.
-- Programa: cámara del aula.
+- Labels: CAM 1 / CAM 2 / CAM 3 / NUC.
+- Programa: cámara del aula. Nunca dejar IN 4 en programa durante la videollamada.
+- Salida del ATEM que va al monitor = **Input 4 (NUC)**.
 - File → Save Startup State.
-- No hace falta configurar salidas HDMI ni multiview mientras no haya display conectado al ATEM.
 
 ## Pruebas después de conectar
 
