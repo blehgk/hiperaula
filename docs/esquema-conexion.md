@@ -11,7 +11,7 @@ Una sola sala: el rack (ATEM, KC4 PRO, Dome Core) está en una punta y el NUC co
 
 Los dos faceplates comparten caja y los conversores son del mismo modelo, así que faceplate 1 y 2 son intercambiables: lo único que importa es que cada path quede consistente de punta a punta. Los LED IN / OUT / LINK / ON de cada conversor sirven para verificar: IN = hay HDMI de entrada, LINK = el enlace UTP está bien.
 
-El audio del NUC va por cable analógico (3,5 mm estéreo a doble RCA) hasta el LINE IN del Dome Core, en el rack, por la misma sala.
+El audio del NUC hacia el Dome Core **no está conectado**: los conversores TP-580T/TP-580R no tienen entrada ni salida de audio analógico (sus jack de 3,5 mm son de IR). Opciones: cable 3,5 mm estéreo a doble RCA de 10–15 m por la sala; extractor de audio HDMI en el rack entre el RX y el ATEM IN 4 (o receptor TP-580RA, que sí tiene AUDIO OUT analógico) → LINE IN del Dome; o Bluetooth del NUC al Dome Core (más latencia).
 
 ## Idea del diseño
 
@@ -24,9 +24,9 @@ El audio del NUC va por cable analógico (3,5 mm estéreo a doble RCA) hasta el 
 | # | Origen | Destino | Cable / conector | Nota |
 |---|---|---|---|---|
 | 1 | Micrófonos de techo del aula | KC4 PRO canales 1–4 | XLR | Identificar canales (A-01). Los mics de la sala técnica se bajan/mutean si no deben ir a la llamada. +48 V solo si los mics lo requieren. |
-| 2 | KC4 PRO salida **REC** (RCA L/R) | ATEM **MIC 1** (3,5 mm) | RCA a 3,5 mm estéreo | **Pendiente:** hoy ese cable está usado en el paso 4. Hace falta un segundo cable. En el ATEM: Mic 1 = Line. |
+| 2 | KC4 PRO salida **REC** (RCA L/R) | ATEM **MIC 1** (3,5 mm) | RCA a 3,5 mm estéreo | **Pendiente:** falta este cable. En el ATEM: Mic 1 = Line. |
 | 3 | KC4 PRO **MAIN OUT** | Dome Core LINE | — | Desconectado: los mics no suenan en el aula. |
-| 4 | NUC salida de audio 3,5 mm | Dome Core **LINE IN** (RCA L/R) | 3,5 mm estéreo a doble RCA | Conectado. Windows: salida = 3,5 mm/Realtek. Meet: altavoz = ese dispositivo. |
+| 4 | NUC salida de audio 3,5 mm | Dome Core **LINE IN** (RCA L/R) | 3,5 mm estéreo a doble RCA | **Pendiente:** no hay cable tendido. Ver opciones al pie. Windows: salida = 3,5 mm/Realtek. Meet: altavoz = ese dispositivo. |
 | 5 | Dome Core salidas CH1–CH4 | Parlantes de techo | Línea 70 V (sin cambios) | Verificar modo 70 V, taps y suma ≤ 240 W (A-05/A-06). |
 | 6 | (Opcional, cuando exista) receptor del headset | KC4 PRO **PLAY** (RCA) | 6,3 mm a RCA | El docente se oye en las otras sedes; no entra al aula. |
 
@@ -58,5 +58,6 @@ El audio del NUC va por cable analógico (3,5 mm estéreo a doble RCA) hasta el 
 
 ## Requisitos pendientes
 
-- **Segundo cable 3,5 mm estéreo a doble RCA** (o RCA a 3,5 mm) para dejar los micrófono conectados al ATEM y el audio del NUC al Dome al mismo tiempo. Hoy hay un solo cable, usado en NUC → LINE IN del Dome.
+- **Cable de audio NUC → Dome:** hoy no hay ninguno tendido. Opciones: (a) cable 3,5 mm estéreo a doble RCA de 10–15 m por la sala; (b) extractor de audio HDMI en el rack entre el RX y el ATEM IN 4, o receptor TP-580RA con AUDIO OUT, → LINE IN del Dome; (c) Bluetooth del NUC al Dome Core (más latencia). Los TP-580T/TP-580R no sirven para audio analógico.
+- **Cable RCA a 3,5 mm** para KC REC → ATEM MIC 1 (hoy pendiente).
 - Correcciones del NUC (NCR-PC-01/02).
