@@ -60,7 +60,7 @@ El audio del NUC hacia el Dome Core **no está conectado**: los conversores TP-5
 
 ## Requisitos pendientes
 
-- **Cable de audio NUC → Dome:** hoy no hay ninguno tendido. Opciones: (a) cable 3,5 mm estéreo a doble RCA de 10–15 m por la sala; (b) extractor de audio HDMI en el rack entre el RX y el ATEM IN 4, o receptor TP-580RA con AUDIO OUT, → LINE IN del Dome; (c) Bluetooth del NUC al Dome Core (más latencia). Los TP-580T/TP-580R no sirven para audio analógico.
+- **Audio del NUC → Dome (el NUC no tiene salida analógica):** método recomendado, extractor de audio HDMI en el rack entre la salida HDMI del TP-580R y el ATEM IN 4 (o receptor Kramer TP-580RA con AUDIO OUT) → LINE IN del Dome de la sala de clase; en Windows la salida de audio es el HDMI (ATEM) y el audio de IN 4 sigue OFF en el ATEM. Alternativa: adaptador USB de audio en el NUC + cable 3,5 mm estéreo a doble RCA de 10–15 m. Bluetooth al Dome Core descartado por latencia y eco. Los TP-580T/TP-580R no sirven para audio analógico.
 - **Cable RCA a 3,5 mm** para KC REC → ATEM MIC 1 (hoy pendiente).
 - Correcciones del NUC (NCR-PC-01/02).
 - **Segundo Dome Core 240 (17-12):** para separar el audio de los parlantes entre las 2 salas. Falta definir qué escucha cada sala, qué parlantes quedan en cada Dome y de dónde sale el audio del NUC (HDMI embebido con extractor, adaptador USB o Bluetooth).
