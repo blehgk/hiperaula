@@ -2,6 +2,8 @@
 
 Estado al 2026-12-16. El data (proyector) fue desconectado y ya no forma parte del sistema. El único display es el monitor Samsung, que queda como pantalla del NUC.
 
+**Actualización 2026-12-17:** llegó un segundo Dome Core 240 para separar el audio de los parlantes entre las 2 salas. El NUC no tiene salida de audio analógica (el audio sale por HDMI embebido, USB o Bluetooth). El ruteo de audio de este documento queda pendiente de redefinir cuando se confirme qué debe escuchar cada sala.
+
 ## Topología física (2026-12-16)
 
 Una sola sala: el rack (ATEM, KC4 PRO, Dome Core) está en una punta y el NUC con el monitor en la otra. Los une UTP con conversores Kramer HDMI ↔ red (TP-580T transmisor / TP-580R receptor; 4 unidades en total, 2 TX + 2 RX):
@@ -61,3 +63,4 @@ El audio del NUC hacia el Dome Core **no está conectado**: los conversores TP-5
 - **Cable de audio NUC → Dome:** hoy no hay ninguno tendido. Opciones: (a) cable 3,5 mm estéreo a doble RCA de 10–15 m por la sala; (b) extractor de audio HDMI en el rack entre el RX y el ATEM IN 4, o receptor TP-580RA con AUDIO OUT, → LINE IN del Dome; (c) Bluetooth del NUC al Dome Core (más latencia). Los TP-580T/TP-580R no sirven para audio analógico.
 - **Cable RCA a 3,5 mm** para KC REC → ATEM MIC 1 (hoy pendiente).
 - Correcciones del NUC (NCR-PC-01/02).
+- **Segundo Dome Core 240 (17-12):** para separar el audio de los parlantes entre las 2 salas. Falta definir qué escucha cada sala, qué parlantes quedan en cada Dome y de dónde sale el audio del NUC (HDMI embebido con extractor, adaptador USB o Bluetooth).

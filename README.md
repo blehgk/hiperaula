@@ -12,8 +12,8 @@ Certificación de la instalación de un sistema audiovisual para una **sala de c
 | NUC: estabilidad, energía y software | **No certificable:** 4 bugchecks en 5 días y suspensión a los 60 min; NCR-PC-01/02/03 abiertos |
 | Audio de sala (micrófonos, mixer, Dome Core 240, parlantes) | En verificación |
 | Audio hacia ATEM (micrófonos para la videollamada) | Pendiente: falta reconectar KC REC → ATEM Mic 1 (segundo cable) y dejar Mic 1 en Line |
-| Videollamada — audio del remoto por parlantes (T-07 / NCR-VC-01) | Conectado NUC → LINE IN del Dome; falta probar eco y la llamada real |
-| Separación de audio por sala (uso anterior Cámara Gesell) | Fuera de alcance: el recinto ya no es Cámara Gesell; no se ejecuta |
+| Videollamada — audio del remoto por parlantes (T-07 / NCR-VC-01) | Pendiente: el NUC no tiene salida de audio analógica; el audio debe salir por HDMI (extractor), USB o Bluetooth hacia el Dome |
+| Separación de audio de parlantes por sala (A-09) | Reabierta: llegó un segundo Dome Core 240 (2026-12-17); falta definir qué escucha cada sala y el ruteo |
 | Streaming abierto (ST-01…ST-04) | N/A: el requisito es videollamada de la clase a otras sedes |
 | Data / Kramer | N/A: el data fue desconectado (2026-12-16); Kramer y salidas HDMI del ATEM sin uso |
 | Headset del profesor | Pendiente de compra / instalación (confirmar si aplica) |
