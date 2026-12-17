@@ -25,6 +25,7 @@ Certificación de la instalación de un sistema audiovisual para una **sala de c
 - [Auditoría de software del NUC — 2026-12-16](docs/auditoria-software-nuc-2026-12-16.md)
 - [Inventario preliminar de equipos](docs/inventario-equipos.md)
 - [Esquema de conexión](docs/esquema-conexion.md)
+- Manuales de variantes en `docs/` (`manual-variante-1-completa.pdf`, `manual-variante-2-solo-sala-b.pdf`): **a revisar**, asumen jack 3,5 mm en el NUC y el data en Sala A
 
 ## Cómo leer la bitácora
 
