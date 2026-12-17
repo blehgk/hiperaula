@@ -1,66 +1,77 @@
-# Esquema de conexión — sala de clases con videollamada a otras sedes
+# Esquema de conexión — dos salas con audio cruzado y streaming desde Sala B
 
-Estado al 2026-12-16. El data (proyector) fue desconectado y ya no forma parte del sistema. El único display es el monitor Samsung, que queda como pantalla del NUC.
+Estado al 2026-12-17.
 
-**Actualización 2026-12-17:** llegó un segundo Dome Core 240 para separar el audio de los parlantes entre las 2 salas. El NUC no tiene salida de audio analógica (el audio sale por HDMI embebido, USB o Bluetooth). El ruteo de audio de este documento queda pendiente de redefinir cuando se confirme qué debe escuchar cada sala.
+- **Sala B** (NUC + rack, 2 cámaras, 2 parlantes) es la sala de streaming: sus cámaras y sus micrófono van al NUC para usarse en Meet.
+- **Sala A** se escucha en Sala B y **Sala B** se escucha en Sala A (audio cruzado).
+- Los dos **Dome Core 240** quedan en el rack; solo cambia de lado el conector de parlantes.
+- El data fue desconectado. El monitor Samsung es la pantalla del NUC (a través del ATEM).
 
-## Topología física (2026-12-16)
+## Topología física
 
-Una sola sala: el rack (ATEM, KC4 PRO, Dome Core) está en una punta y el NUC con el monitor en la otra. Los une UTP con conversores Kramer HDMI ↔ red (TP-580T transmisor / TP-580R receptor; 4 unidades en total, 2 TX + 2 RX):
+El rack está en una punta de Sala B y el NUC con el monitor en la otra, unidos por faceplates y conversores Kramer HDMI ↔ UTP (TP-580T transmisor / TP-580R receptor, 4 unidades):
 
 - **Path NUC → ATEM:** NUC HDMI → faceplate → TX → UTP → RX (rack) → HDMI → ATEM IN 4.
-- **Path ATEM → monitor:** ATEM salida de video → TX (rack, etiquetado “Salida Monitor NUC”) → UTP → RX → faceplate → monitor Samsung.
+- **Path ATEM → monitor:** salida de video del ATEM → TX (rack, etiquetado “Salida Monitor NUC”) → UTP → RX → faceplate → monitor Samsung.
 
-Los dos faceplates comparten caja y los conversores son del mismo modelo, así que faceplate 1 y 2 son intercambiables: lo único que importa es que cada path quede consistente de punta a punta. Los LED IN / OUT / LINK / ON de cada conversor sirven para verificar: IN = hay HDMI de entrada, LINK = el enlace UTP está bien.
-
-El audio del NUC hacia el Dome Core **no está conectado**: los conversores TP-580T/TP-580R no tienen entrada ni salida de audio analógico (sus jack de 3,5 mm son de IR). Opciones: cable 3,5 mm estéreo a doble RCA de 10–15 m por la sala; extractor de audio HDMI en el rack entre el RX y el ATEM IN 4 (o receptor TP-580RA, que sí tiene AUDIO OUT analógico) → LINE IN del Dome; o Bluetooth del NUC al Dome Core (más latencia).
-
-## Idea del diseño
-
-- **Hacia las otras sedes (NUC → Meet):** cámaras → ATEM (programa) → USB del ATEM → NUC como cámara; micrófono → KC4 PRO → REC → ATEM Mic 1 → USB del ATEM → NUC como micrófono.
-- **Hacia el aula:** audio del NUC → Dome Core (LINE) → parlantes. La videollamada se ve en el monitor del NUC.
-- El monitor muestra **solo el NUC** (Meet), a través de una salida del ATEM configurada en **Input 4**. Las cámaras no se muestran en el monitor: las ven las otras sedes en la videollamada.
+Los faceplates 1 y 2 comparten caja y los conversores son del mismo modelo: son intercambiables, lo único que importa es no cruzar los paths. Los LED IN / OUT / LINK / ON de cada conversor sirven para verificar (IN = llega HDMI, LINK = enlace UTP OK).
 
 ## Audio
 
 | # | Origen | Destino | Cable / conector | Nota |
 |---|---|---|---|---|
-| 1 | Micrófonos de techo del aula | KC4 PRO canales 1–4 | XLR | Identificar canales (A-01). Los mics de la sala técnica se bajan/mutean si no deben ir a la llamada. +48 V solo si los mics lo requieren. |
-| 2 | KC4 PRO salida **REC** (RCA L/R) | ATEM **MIC 1** (3,5 mm) | RCA a 3,5 mm estéreo | **Pendiente:** falta este cable. En el ATEM: Mic 1 = Line. |
-| 3 | KC4 PRO **MAIN OUT** | Dome Core LINE | — | Desconectado: los mics no suenan en el aula. |
-| 4 | NUC salida de audio 3,5 mm | Dome Core **LINE IN** (RCA L/R) | 3,5 mm estéreo a doble RCA | **Pendiente:** no hay cable tendido. Ver opciones al pie. Windows: salida = 3,5 mm/Realtek. Meet: altavoz = ese dispositivo. |
-| 5 | Dome Core salidas CH1–CH4 | Parlantes de techo | Línea 70 V (sin cambios) | Verificar modo 70 V, taps y suma ≤ 240 W (A-05/A-06). |
-| 6 | (Opcional, cuando exista) receptor del headset | KC4 PRO **PLAY** (RCA) | 6,3 mm a RCA | El docente se oye en las otras sedes; no entra al aula. |
+| 1 | Micrófonos de techo de Sala A | KC4 PRO canales 1–2 | XLR | Verificar mapeo (A-01). PAN = L. AUX 1 = 0. |
+| 2 | Micrófonos de techo de Sala B | KC4 PRO canales 3–4 | XLR | PAN = R. AUX 1 = 12 h. |
+| 3 | KC4 PRO **MAIN L** | Dome Core 240 N.º 1, LINE IN | 6,3 mm/XLR a RCA | Parlantes de Sala B: reproducen los mics de Sala A. |
+| 4 | KC4 PRO **MAIN R** | Dome Core 240 N.º 2, LINE IN | 6,3 mm/XLR a RCA | Parlantes de Sala A: reproducen los mics de Sala B. |
+| 5 | KC4 PRO **AUX 1** | ATEM **MIC 1** (3,5 mm) | 6,3 mm TS a 3,5 mm TRS | Solo mics de Sala B → Meet. En el ATEM: Mic 1 = Line. Aislador de 3,5 mm solo si reaparece el pitido. |
+| 6 | Audio del NUC (videollamada) | KC4 PRO **PLAY** (RCA) | Extractor de audio HDMI en el rack (entre el TP-580R y el ATEM IN 4) → 3,5 mm estéreo a doble RCA | El NUC no tiene salida analógica. Verificar que PLAY no llegue a AUX 1. Alternativa: entrada AUX/MIC2 del Dome N.º 1 (solo Sala B). |
+| 7 | KC4 PRO REC | — | — | No se usa: el audio a Meet sale por AUX 1. |
+| 8 | Dome N.º 1, zonas | Parlantes de Sala B (2) | Línea 70 V | Verificar modo 70 V y taps. |
+| 9 | Dome N.º 2, zonas | Parlantes de Sala A (2) | Línea 70 V | Verificar modo 70 V y taps. |
 
 ## Video
 
 | # | Origen | Destino | Cable / conector | Nota |
 |---|---|---|---|---|
-| 7 | Cámaras 1–3 | ATEM IN 1–3 | HDMI | Verificar que encuadren el aula; la cámara del aula es la de programa. |
-| 8 | NUC salida HDMI | ATEM **IN 4** | HDMI vía faceplate → TX → UTP → RX (rack) | El NUC entra al ATEM como fuente. No poner IN 4 en programa. |
-| 9 | Salida de video del ATEM (OUT 2 u OUT 1) | Monitor Samsung | HDMI vía TX (rack) → UTP → RX → faceplate | En el ATEM: esa salida = **Input 4 (NUC)**. El monitor muestra solo el NUC (Meet + ATEM Software Control). |
-| 10 | ATEM USB | NUC | USB | Cámara y micrófono de la videollamada (programa = cámaras). |
-| 11 | La otra salida HDMI del ATEM | Sin uso | — | No hay data ni monitor adicional. |
-| 12 | Conversores Kramer TP-580T / TP-580R (4 unidades) | En uso en los dos paths de video | — | El del rack está etiquetado “Salida Monitor NUC”. Verificar LINK en cada unidad. |
+| 10 | Cámaras de Sala B (2) | ATEM IN 2 e IN 3 | HDMI | Son las de streaming; una de ellas va a programa. |
+| 11 | Cámara de Sala A | ATEM IN 1 | HDMI | No va a programa salvo que se quiera mostrar Sala A. |
+| 12 | NUC HDMI | ATEM **IN 4** | HDMI vía faceplate → TX → UTP → RX (rack) | No poner IN 4 en programa. |
+| 13 | Salida de video del ATEM | Monitor Samsung | HDMI vía TX (rack) → UTP → RX → faceplate | En el ATEM: esa salida = **Input 4 (NUC)**. |
+| 14 | ATEM USB | NUC | USB | Cámara y micrófono de Meet: programa (cámaras de Sala B) + Mic 1 (mics de Sala B). |
 
-## Configuración del ATEM
+## Configuración
 
-- Mic 1 = **Line** (no Mic + Plug-in power); Mic 1 ON; Mic 2 OFF; CAM1–CAM4 audio OFF, sin AFV.
-- Labels: CAM 1 / CAM 2 / CAM 3 / NUC.
-- Programa: cámara del aula. Nunca dejar IN 4 en programa durante la videollamada.
-- Salida del ATEM que va al monitor = **Input 4 (NUC)**.
+**KC4 PRO**
+- CH 1–2 (Sala A): GAIN 12 h, fader 0, PAN = L, AUX 1 = 0.
+- CH 3–4 (Sala B): GAIN 12 h, fader 0, PAN = R, AUX 1 = 12 h.
+- MAIN L → Dome N.º 1 (Sala B). MAIN R → Dome N.º 2 (Sala A).
+- AUX 1 → ATEM MIC 1. PLAY → audio del NUC (verificar que no pase a AUX 1).
+- PFL apagado.
+
+**ATEM**
+- Mic 1 = **Line**, ON; Mic 2 OFF; CAM1–CAM4 audio OFF, sin AFV.
+- Salida del monitor = Input 4 (NUC). Programa = cámara de Sala B.
 - File → Save Startup State.
 
-## Pruebas después de conectar
+**NUC / Meet**
+- Cámara y micrófono = Blackmagic ATEM.
+- Altavoz = el HDMI que va al ATEM (el audio sale por el extractor hacia el PLAY); o el adaptador USB de audio si se usa esa alternativa.
+- Pantalla en 1920×1080.
 
-1. El monitor muestra el escritorio del NUC y Meet.
-2. Hablar en el aula: Mic 1 del ATEM en amarillo, sin pitido; el NUC recibe el micrófono.
-3. Audio de prueba desde el NUC: se oye en los parlantes del aula; la otra sede no se oye a sí misma.
-4. Videollamada real de prueba con otra sede (T-05): las otras sedes ven la cámara del aula y oyen la clase; el aula ve la videollamada en el monitor y oye a las otras sedes.
+## Pruebas
 
-## Requisitos pendientes
+1. Hablar en Sala A: se escucha en los parlantes de Sala B y no en los de Sala A.
+2. Hablar en Sala B: se escucha en Sala A y en Meet (la otra sede), no en los parlantes de Sala B.
+3. Audio de prueba del NUC: se escucha donde se haya conectado (PLAY = ambas salas; AUX del Dome 1 = solo Sala B) y no vuelve a Meet.
+4. Meet de prueba con otra sede: ve las cámaras de Sala B y oye Sala B; sin eco ni pitido.
+5. Verificar que PLAY no llegue a AUX 1 y que el audio de IN 4 siga OFF en el ATEM.
 
-- **Audio del NUC → Dome (el NUC no tiene salida analógica):** método recomendado, extractor de audio HDMI en el rack entre la salida HDMI del TP-580R y el ATEM IN 4 (o receptor Kramer TP-580RA con AUDIO OUT) → LINE IN del Dome de la sala de clase; en Windows la salida de audio es el HDMI (ATEM) y el audio de IN 4 sigue OFF en el ATEM. Alternativa: adaptador USB de audio en el NUC + cable 3,5 mm estéreo a doble RCA de 10–15 m. Bluetooth al Dome Core descartado por latencia y eco. Los TP-580T/TP-580R no sirven para audio analógico.
-- **Cable RCA a 3,5 mm** para KC REC → ATEM MIC 1 (hoy pendiente).
+## Pendientes
+
+- Extractor de audio HDMI (o receptor Kramer TP-580RA) y cable 3,5 mm estéreo a doble RCA para el punto 6; o adaptador USB de audio + cable largo.
+- Dos cables 6,3 mm/XLR a RCA para MAIN L y MAIN R.
+- Cable 6,3 mm TS a 3,5 mm TRS para AUX 1 → ATEM MIC 1.
+- Aislador de 3,5 mm solo si el pitido reaparece con Mic 1 en Line.
+- Verificar modo 70 V y taps de cada Dome y qué parlantes quedan en cada uno.
 - Correcciones del NUC (NCR-PC-01/02).
-- **Segundo Dome Core 240 (17-12):** para separar el audio de los parlantes entre las 2 salas. Falta definir qué escucha cada sala, qué parlantes quedan en cada Dome y de dónde sale el audio del NUC (HDMI embebido con extractor, adaptador USB o Bluetooth).
